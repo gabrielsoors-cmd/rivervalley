@@ -56,6 +56,20 @@
         });
     }
 
+    /* ---------- Heron: en skärmhöjd ----------
+       Mäter höjden på nyhetsbandet + sidhuvudet och sätter --hero-topp, så att
+       heron blir exakt resten av skärmen och knapparna syns utan skroll. */
+    var hero = document.querySelector('.hero');
+    var sidhuvudet = document.querySelector('.sidhuvud');
+    function matHero() {
+        if (!hero || !sidhuvudet) return;
+        var topp = sidhuvudet.getBoundingClientRect().bottom + window.pageYOffset;
+        hero.style.setProperty('--hero-topp', Math.round(topp) + 'px');
+    }
+    matHero();
+    window.addEventListener('resize', matHero);
+    window.addEventListener('load', matHero);
+
     /* ---------- 2. Nedräkningen ----------
        Före släppet: räknar ner till biljettsläppet.
        Efter släppet: räknar ner till festivalen.
@@ -108,39 +122,103 @@
         });
     }
 
-    /* Nyhetsbandet högst upp (RV-NYHET). Före släppet står texten i HTML:en,
-       efter släppet, under festivalen och efteråt byts den här. */
-    var nyhet = document.querySelector('[data-nyhet]');
-    var nyhetLage = '';
-    var NYHETER = {
-        ute: { sida: 'biljetter.html',
-               lang: 'Biljetterna är ute! Festivalpass och camping till 1–3 juli 2027 på Boggberget.', kort: 'Biljetterna är ute!', lank: 'Köp nu →' },
-        festival: { sida: 'praktisk-info.html',
-               lang: 'Nu kör vi på Boggberget! Allt om parkering, camping och tider hittar du här.', kort: 'Nu kör vi på Boggberget!', lank: 'Hitta hit →' },
-        efter: { sida: 'galleri.html',
-               lang: 'Tack för i år, alla cowboys och cowgirls! Se bilderna från festivalen.', kort: 'Tack för i år!', lank: 'Se bilderna →' }
+    /* ---------- Nyhetsbandet högst upp (RV-NYHET) ----------
+       Snurrar mellan några korta budskap var femte sekund och stannar när
+       man håller musen över det eller tabbar in i det. Vilka budskap som
+       visas beror på tiden: före biljettsläppet, när biljetterna är ute,
+       under festivalen och efteråt. Ändra eller lägg till texter här.
+       lang = dator, kort = mobil, lank = länktexten i fetstil. */
+    var BUDSKAP = {
+        biljettslapp: { sida: 'biljetter.html', lank: 'Mer info →',
+            lang: 'Biljetter & camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb!',
+            kort: 'Biljettsläpp 1 december kl. 12.00', kortLank: '→' },
+        biljetterUte: { sida: 'biljetter.html', lank: 'Köp nu →',
+            lang: 'Biljetterna är ute! Festivalpass och camping till 1–3 juli 2027 på Boggberget.',
+            kort: 'Biljetterna är ute!' },
+        draaag: { sida: 'program.html', lank: 'Programmet →',
+            lang: 'Nu blir det draaaaag! Tre dagar country på Boggberget, 1–3 juli 2027.',
+            kort: 'Nu blir det draaaaag!', kortLank: '→' },
+        howdy: { sida: 'praktisk-info.html', lank: 'Hitta hit →',
+            lang: 'Howdy partner! Sätt på dig hatten, vi ses i Evertsberg.',
+            kort: 'Howdy partner!', kortLank: '→' },
+        valkommen: { sida: 'festivalen.html', lank: 'Om festivalen →',
+            lang: 'Välkommen till Sveriges härligaste festival!',
+            kort: 'Välkommen till Sveriges härligaste festival!', kortLank: '→' },
+        nuKorVi: { sida: 'praktisk-info.html', lank: 'Hitta hit →',
+            lang: 'Nu kör vi på Boggberget! Allt om parkering, camping och tider hittar du här.',
+            kort: 'Nu kör vi på Boggberget!' },
+        tack: { sida: 'galleri.html', lank: 'Se bilderna →',
+            lang: 'Tack för i år, alla cowboys och cowgirls! Se bilderna från festivalen.',
+            kort: 'Tack för i år!' }
     };
-    function uppdateraNyhet() {
-        if (!nyhet) return;
+    var NYHETER = {
+        fore:     ['biljettslapp', 'draaag', 'howdy', 'valkommen'],
+        ute:      ['biljetterUte', 'draaag', 'howdy', 'valkommen'],
+        festival: ['nuKorVi', 'valkommen', 'draaag'],
+        efter:    ['tack', 'howdy']
+    };
+
+    var band = document.querySelector('[data-nyhet]');
+    var scen = band ? band.querySelector('.nyhet-scen') : null;
+    var bas = band ? (band.getAttribute('data-bas') || '') : '';
+    var lugn = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SNURR_MS = lugn ? 8000 : 5000;
+    var nyhetLage = null, nyheter = [], aktivNyhet = 0, pausad = false;
+
+    function lageNu() {
         var nu = Date.now();
-        var lage = nu < slapp ? '' : nu < start ? 'ute' : nu < slut ? 'festival' : 'efter';
-        if (lage === nyhetLage || !NYHETER[lage]) { nyhetLage = lage; return; }
-        nyhetLage = lage;
-        var n = NYHETER[lage];
-        nyhet.setAttribute('href', (nyhet.getAttribute('data-bas') || '') + n.sida);
-        var lang = nyhet.querySelector('.nyhet-lang');
-        var kort = nyhet.querySelector('.nyhet-kort');
-        lang.textContent = n.lang + ' ';
-        kort.textContent = n.kort + ' ';
-        [lang, kort].forEach(function (el) {
-            var st = document.createElement('strong');
-            st.textContent = n.lank;
-            el.appendChild(st);
-        });
+        return nu < slapp ? 'fore' : nu < start ? 'ute' : nu < slut ? 'festival' : 'efter';
     }
-    if (!isNaN(slapp)) {
-        uppdateraNyhet();
-        setInterval(uppdateraNyhet, 30 * 1000);
+    function skapaNyhet(b) {
+        var a = document.createElement('a');
+        a.className = 'nyhet';
+        a.href = bas + b.sida;
+        [['nyhet-lang', b.lang, b.lank], ['nyhet-kort', b.kort, b.kortLank || b.lank]].forEach(function (d) {
+            var span = document.createElement('span');
+            span.className = d[0];
+            span.appendChild(document.createTextNode(d[1] + ' '));
+            var st = document.createElement('strong');
+            st.textContent = d[2];
+            span.appendChild(st);
+            a.appendChild(span);
+        });
+        return a;
+    }
+    function visaNyhet(i) {
+        nyheter.forEach(function (a, j) {
+            var aktiv = j === i;
+            a.classList.toggle('ut', j === aktivNyhet && !aktiv);
+            a.classList.toggle('aktiv', aktiv);
+            if (aktiv) { a.removeAttribute('aria-hidden'); a.removeAttribute('tabindex'); }
+            else { a.setAttribute('aria-hidden', 'true'); a.setAttribute('tabindex', '-1'); }
+        });
+        aktivNyhet = i;
+    }
+    function byggNyheter(lage) {
+        nyhetLage = lage;
+        scen.innerHTML = '';
+        nyheter = NYHETER[lage].map(function (namn) {
+            var a = skapaNyhet(BUDSKAP[namn]);
+            scen.appendChild(a);
+            return a;
+        });
+        aktivNyhet = 0;
+        visaNyhet(0);
+    }
+    if (band && scen && !isNaN(slapp)) {
+        byggNyheter(lageNu());
+        band.addEventListener('mouseenter', function () { pausad = true; });
+        band.addEventListener('mouseleave', function () { pausad = false; });
+        band.addEventListener('focusin', function () { pausad = true; });
+        band.addEventListener('focusout', function (e) {
+            if (!band.contains(e.relatedTarget)) pausad = false;
+        });
+        setInterval(function () {
+            var lage = lageNu();
+            if (lage !== nyhetLage) { byggNyheter(lage); return; }
+            if (pausad || document.hidden || nyheter.length < 2) return;
+            visaNyhet((aktivNyhet + 1) % nyheter.length);
+        }, SNURR_MS);
     }
 
     if (nedrakningar.length && !isNaN(slapp)) {

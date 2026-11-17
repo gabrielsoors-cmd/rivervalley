@@ -41,13 +41,17 @@
 <body>
     <!-- RV:SIDHUVUD START -->
     <a class="hoppa-till" href="#innehall">Hoppa till innehållet</a>
-    <!-- RV-NYHET: nyhetsbandet högst upp. Texten nedan visas före biljettsläppet.
-         js/main.js byter text och länk av sig självt när biljetterna släpps,
-         under festivalen och efteråt (tiderna står under RV-SLAPP och RV-DATUM). -->
-    <a class="nyhetsband" href="biljetter.html" data-nyhet data-bas="">
-        <span class="nyhet-lang">Biljetter &amp; camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb! <strong>Mer info →</strong></span>
-        <span class="nyhet-kort">Biljettsläpp 1 december kl. 12.00 <strong>→</strong></span>
-    </a>
+    <!-- RV-NYHET: nyhetsbandet högst upp. Det snurrar mellan flera budskap;
+         texterna står under RV-NYHET i js/main.js. Budskapet nedan visas
+         bara om JavaScript är avstängt. -->
+    <div class="nyhetsband" data-nyhet data-bas="" role="region" aria-label="Nyheter">
+        <div class="nyhet-scen">
+            <a class="nyhet aktiv" href="biljetter.html">
+                <span class="nyhet-lang">Biljetter &amp; camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb! <strong>Mer info →</strong></span>
+                <span class="nyhet-kort">Biljettsläpp 1 december kl. 12.00 <strong>→</strong></span>
+            </a>
+        </div>
+    </div>
     <header class="sidhuvud">
         <div class="matt">
             <a class="logga-lank" href="./" aria-label="River Valley Countryfestival, till startsidan">
@@ -113,6 +117,12 @@
 
                 <div class="stubbar">
                     <article class="stubb">
+                        <p class="stubb-typ">Helgpass</p>
+                        <h3>3-dagarspass</h3>
+                        <p class="western">[för riktiga cowboys &amp; cowgirls]</p>
+                        <div class="stubb-fot"><span>Tors–lör</span><strong>Släpps 1/12</strong></div>
+                    </article>
+                    <article class="stubb">
                         <p class="stubb-typ">Dagpass</p>
                         <h3>Torsdag 1 juli</h3>
                         <p class="western">[smygstart]</p>
@@ -130,14 +140,8 @@
                         <p class="western">[nu blir det draaaag!]</p>
                         <div class="stubb-fot"><span>Tider kommer</span><strong>Släpps 1/12</strong></div>
                     </article>
-                    <article class="stubb">
-                        <p class="stubb-typ">Helgpass</p>
-                        <h3>3-dagarspass</h3>
-                        <p class="western">[för riktiga cowboys &amp; cowgirls]</p>
-                        <div class="stubb-fot"><span>Tors–lör</span><strong>Släpps 1/12</strong></div>
-                    </article>
                 </div>
-                <p class="mt-2 dampad">Fyllt 65? Då finns fredag, lördag och 3-dagarspass till rabatterat pris.</p>
+                <p class="mt-2 dampad">Fyllt 65? Då finns 3-dagarspass, fredag och lördag till rabatterat pris.</p>
 
                 <!-- ==================================================================
                      RV-BILJETTER START  ·  Biljettbutiken (Kwikk)

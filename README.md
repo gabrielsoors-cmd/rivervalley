@@ -14,7 +14,7 @@ Den gamla Wix-sajten ligger kvar på www.rivervalley.se tills ni byter.
 
 | Fil | Sida |
 | --- | --- |
-| `index.html` | Hem, med nedräkning till biljettsläppet |
+| `index.html` | Hem. Heron är exakt en skärmhöjd, så nedräkning och knappar syns utan skroll |
 | `biljetter.html` | Biljetter & camping (platser för Kwikk) |
 | `program.html` | Program 2027, scener, tidigare artister, Open Stage |
 | `festivalen.html` | Om festivalen, aktiviteter, var med, press |
@@ -43,7 +43,8 @@ Sök efter dessa för att hitta rätt ställe direkt:
 | `RV-HERO` | `index.html` | Hero-bilden (traktorn med flaket, 2026). Samma bild ligger i delningsbilden |
 | `RV-FAQ-DATA` | `praktisk-info.html` | Vanliga frågor för Google |
 | `RV-UTKAST` | `_build/partials/head.html` | `noindex`, som döljer sajten för Google. Tas bort vid lansering |
-| `RV-NYHET` | `_build/partials/header.html`, `js/main.js` | Nyhetsbandet högst upp. Byter text själv vid biljettsläppet, under festivalen och efteråt |
+| `RV-NYHET` | `js/main.js`, `_build/partials/header.html` | Nyhetsbandet högst upp. Snurrar mellan flera budskap var femte sekund och pausar vid hover. Texterna och vilka som visas före släppet, efter släppet, under festivalen och efteråt står i `js/main.js` |
+| `RV-BILJETTKNAPP` | `program.html`, `festivalen.html`, `praktisk-info.html` | Stor knapp till biljetterna, kant i kant i mobilen |
 | `RV-ADRESS` | `_build/sync.py`, `_build/galleri.py`, `404.html` | Sajtens adress |
 | `RV:SIDHUVUD`, `RV:SIDFOT`, `RV:GEMENSAM-HEAD` | alla sidor | Gemensamma delar, se nedan |
 

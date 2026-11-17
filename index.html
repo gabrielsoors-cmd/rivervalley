@@ -104,13 +104,17 @@
 <body>
     <!-- RV:SIDHUVUD START -->
     <a class="hoppa-till" href="#innehall">Hoppa till innehållet</a>
-    <!-- RV-NYHET: nyhetsbandet högst upp. Texten nedan visas före biljettsläppet.
-         js/main.js byter text och länk av sig självt när biljetterna släpps,
-         under festivalen och efteråt (tiderna står under RV-SLAPP och RV-DATUM). -->
-    <a class="nyhetsband" href="biljetter.html" data-nyhet data-bas="">
-        <span class="nyhet-lang">Biljetter &amp; camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb! <strong>Mer info →</strong></span>
-        <span class="nyhet-kort">Biljettsläpp 1 december kl. 12.00 <strong>→</strong></span>
-    </a>
+    <!-- RV-NYHET: nyhetsbandet högst upp. Det snurrar mellan flera budskap;
+         texterna står under RV-NYHET i js/main.js. Budskapet nedan visas
+         bara om JavaScript är avstängt. -->
+    <div class="nyhetsband" data-nyhet data-bas="" role="region" aria-label="Nyheter">
+        <div class="nyhet-scen">
+            <a class="nyhet aktiv" href="biljetter.html">
+                <span class="nyhet-lang">Biljetter &amp; camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb! <strong>Mer info →</strong></span>
+                <span class="nyhet-kort">Biljettsläpp 1 december kl. 12.00 <strong>→</strong></span>
+            </a>
+        </div>
+    </div>
     <header class="sidhuvud">
         <div class="matt">
             <a class="logga-lank" href="./" aria-label="River Valley Countryfestival, till startsidan">
@@ -174,53 +178,6 @@
                     <a class="knapp" href="biljetter.html">Biljetter &amp; camping</a>
                     <a class="knapp knapp--linje" href="program.html">Se programmet</a>
                 </div>
-            </div>
-        </section>
-
-        <section class="sektion sektion--lader" aria-labelledby="intro-rubrik">
-            <div class="matt">
-                <div class="tva-kolumner">
-                    <div>
-                        <p class="overrubrik overrubrik--western">Take the country road to Boggberget</p>
-                        <h2 id="intro-rubrik">En helg i hatt och boots</h2>
-                        <p class="ingress">Boots som dansar och cowboyhjärtan som slår extra hårt. För sjätte året samlas vi uppe på Boggberget i Evertsberg, Älvdalen.</p>
-                        <p>Du får den bästa countrymusiken, såklart. Men också linedance, rodéo, publada, god mat och dryck, tatueringslada, pop up-butiker och Dalarnas bästa stämning. Förra året kom drygt 2 600 besökare. Ta med en vän och kom!</p>
-                        <div class="knapprad">
-                            <a class="knapp" href="festivalen.html">Mer om festivalen</a>
-                            <a class="knapp knapp--linje" href="biljetter.html">Biljetter &amp; camping</a>
-                        </div>
-                    </div>
-                    <figure class="uppnalat">
-                        <img src="images/foto/rv-2026-fyra-vaninnor-800.webp"
-                             srcset="images/foto/rv-2026-fyra-vaninnor-800.webp 800w, images/foto/rv-2026-fyra-vaninnor-1600.webp 1600w"
-                             sizes="(min-width: 900px) 34rem, 100vw" width="800" height="533" loading="lazy" decoding="async"
-                             alt="Fyra väninnor i vita spetsblusar och hattar med bergen bakom sig">
-                        <figcaption>Hattar på, utsikt på. Boggberget 2026.</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section class="sektion sektion--kol2 sektion--band" aria-label="Kort om festivalen">
-            <div class="matt">
-                <dl class="faktarad">
-                    <div>
-                        <dt>När</dt>
-                        <dd>1–3 juli 2027<small>Torsdag till lördag</small></dd>
-                    </div>
-                    <div>
-                        <dt>Var</dt>
-                        <dd>Boggberget<small>Evertsberg, Älvdalen</small></dd>
-                    </div>
-                    <div>
-                        <dt>Biljetter</dt>
-                        <dd>1 december<small>Släpps kl. 12.00</small></dd>
-                    </div>
-                    <div>
-                        <dt>Camping</dt>
-                        <dd>Med eller utan el<small>Släpps också 1 december</small></dd>
-                    </div>
-                </dl>
             </div>
         </section>
 
@@ -334,9 +291,9 @@
                         <img src="images/foto/rv-2026-caitlin-palm-sjunger-800.webp" width="800" height="533" loading="lazy" decoding="async"
                              alt="Caitlin Palm sjunger och sträcker ut armen mot publiken">
                     </a>
-                    <a href="images/foto/rv-2026-skal-1600.webp" data-forstora>
-                        <img src="images/foto/rv-2026-skal-800.webp" width="800" height="533" loading="lazy" decoding="async"
-                             alt="Man i svart cowboyhatt och rutig westernskjorta höjer glaset mot kvällshimlen">
+                    <a href="images/foto/rv-2026-fyra-vaninnor-1600.webp" data-forstora>
+                        <img src="images/foto/rv-2026-fyra-vaninnor-800.webp" width="800" height="533" loading="lazy" decoding="async"
+                             alt="Fyra väninnor i vita spetsblusar och hattar med bergen bakom sig">
                     </a>
                     <a href="images/foto/rv-2026-stonefish-stralkastare-1600.webp" data-forstora>
                         <img src="images/foto/rv-2026-stonefish-stralkastare-800.webp" srcset="images/foto/rv-2026-stonefish-stralkastare-800.webp 800w, images/foto/rv-2026-stonefish-stralkastare-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 50vw" width="800" height="533" loading="lazy" decoding="async"

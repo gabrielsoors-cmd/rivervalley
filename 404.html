@@ -26,13 +26,17 @@
 <body>
     <!-- RV:SIDHUVUD START -->
     <a class="hoppa-till" href="#innehall">Hoppa till innehållet</a>
-    <!-- RV-NYHET: nyhetsbandet högst upp. Texten nedan visas före biljettsläppet.
-         js/main.js byter text och länk av sig självt när biljetterna släpps,
-         under festivalen och efteråt (tiderna står under RV-SLAPP och RV-DATUM). -->
-    <a class="nyhetsband" href="/rivervalley/biljetter.html" data-nyhet data-bas="/rivervalley/">
-        <span class="nyhet-lang">Biljetter &amp; camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb! <strong>Mer info →</strong></span>
-        <span class="nyhet-kort">Biljettsläpp 1 december kl. 12.00 <strong>→</strong></span>
-    </a>
+    <!-- RV-NYHET: nyhetsbandet högst upp. Det snurrar mellan flera budskap;
+         texterna står under RV-NYHET i js/main.js. Budskapet nedan visas
+         bara om JavaScript är avstängt. -->
+    <div class="nyhetsband" data-nyhet data-bas="/rivervalley/" role="region" aria-label="Nyheter">
+        <div class="nyhet-scen">
+            <a class="nyhet aktiv" href="/rivervalley/biljetter.html">
+                <span class="nyhet-lang">Biljetter &amp; camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb! <strong>Mer info →</strong></span>
+                <span class="nyhet-kort">Biljettsläpp 1 december kl. 12.00 <strong>→</strong></span>
+            </a>
+        </div>
+    </div>
     <header class="sidhuvud">
         <div class="matt">
             <a class="logga-lank" href="/rivervalley/" aria-label="River Valley Countryfestival, till startsidan">

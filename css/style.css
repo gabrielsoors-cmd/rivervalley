@@ -340,25 +340,25 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
 }
 .hoppa-till:focus { top: 1rem; }
 
-/* Nyhetsbandet högst upp (RV-NYHET) */
+/* Nyhetsbandet högst upp (RV-NYHET). Budskapen ligger staplade i samma
+   rutnätscell, så bandet har samma höjd oavsett vilket som visas. */
 .nyhetsband {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 0.6em;
     min-height: 2.25rem;
-    padding: 0.45rem var(--kant);
+    padding: 0.4rem var(--kant);
     background-color: var(--lader-2);
     background-image: var(--korn);
     color: var(--sand);
     font-family: var(--rubrik);
     font-weight: 500;
-    font-size: 0.82rem;
-    letter-spacing: 0.1em;
+    font-size: 0.76rem;
+    letter-spacing: 0.07em;
     line-height: 1.3;
     text-transform: uppercase;
     text-align: center;
-    text-decoration: none;
     border-bottom: 1px solid rgba(0, 0, 0, 0.35);
 }
 .nyhetsband::before,
@@ -370,15 +370,38 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     background: var(--hampa);
     clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
-.nyhetsband strong {
+.nyhet-scen {
+    display: grid;
+    min-width: 0;
+    overflow: hidden;
+}
+.nyhet {
+    grid-area: 1 / 1;
+    align-self: center;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(110%);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.nyhet.aktiv { opacity: 1; transform: none; pointer-events: auto; }
+.nyhet.ut { opacity: 0; transform: translateY(-110%); }
+.nyhet strong {
     font-weight: 700;
     color: var(--vit);
     white-space: nowrap;
     margin-left: 0.35em;
 }
-.nyhetsband:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
+.nyhet:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
+.nyhet:focus-visible { outline-offset: 1px; }
 .nyhet-lang { display: none; }
+@media (max-width: 419px) {
+    .nyhetsband::before,
+    .nyhetsband::after { display: none; }
+}
 @media (min-width: 760px) {
+    .nyhetsband { font-size: 0.82rem; letter-spacing: 0.1em; }
     .nyhet-lang { display: inline; }
     .nyhet-kort { display: none; }
 }
@@ -509,14 +532,19 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     .huvudmeny .meny-biljetter a:hover { background: transparent; color: var(--vit); text-decoration: none; }
 }
 
-/* ---------- 7. Hero och sidtoppar ---------- */
+/* ---------- 7. Hero och sidtoppar ----------
+   Heron är exakt en skärmhöjd minus nyhetsband och sidhuvud, så att logga,
+   datum, nedräkning och båda knapparna alltid syns utan att man skrollar.
+   js/main.js mäter höjden ovanför heron och sätter --hero-topp; 6.5rem är
+   reservvärdet. Bilden fyller hela heron och innehållet ligger längst ner. */
 .hero {
     position: relative;
     isolation: isolate;
-    min-height: min(100svh - 4.25rem, 58rem);
+    min-height: calc(100vh - var(--hero-topp, 6.5rem));
+    min-height: min(calc(100svh - var(--hero-topp, 6.5rem)), 62rem);
     display: grid;
     align-items: end;
-    padding: 6rem 0 3rem;
+    padding: 1.25rem 0 1.1rem;
     overflow: hidden;
 }
 .hero-bild,
@@ -532,10 +560,8 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     object-fit: cover;
     object-position: 62% 50%;
 }
-/* Heron: gänget på flaket ska synas ovanför loggan. I mobilen börjar
-   innehållet längre ner så att bilden får plats överst. */
+/* Gänget på flaket ska synas ovanför loggan. */
 .hero-bild img { object-position: 44% 30%; }
-.hero { padding-top: 34svh; }
 .hero::after,
 .sidtopp::after {
     content: '';
@@ -545,42 +571,81 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     background:
         linear-gradient(180deg, rgba(10, 10, 10, 0.25) 0%, rgba(10, 10, 10, 0.5) 45%, rgba(10, 10, 10, 0.94) 100%);
 }
+.hero::after {
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.1) 0%, rgba(10, 10, 10, 0.25) 30%, rgba(10, 10, 10, 0.86) 60%, rgba(10, 10, 10, 0.95) 100%);
+}
 
 .hero-innehall {
     text-align: center;
     display: grid;
     justify-items: center;
-    gap: 1.25rem;
+    gap: 0.7rem;
 }
 .hero-logga { margin: 0; }
 .hero-logga img {
-    width: min(34rem, 88vw);
+    /* Krymper på låga skärmar så att knapparna får plats */
+    width: min(17rem, 68vw, 40svh);
     filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.5));
 }
 
 .hero-datum {
     font-family: var(--rubrik);
     font-weight: 500;
-    font-size: clamp(1.05rem, 3.6vw, 1.6rem);
-    letter-spacing: 0.18em;
+    font-size: clamp(0.95rem, 3.8vw, 1.6rem);
+    letter-spacing: 0.16em;
+    line-height: 1.25;
     text-transform: uppercase;
     margin: 0;
 }
 .hero-datum span[aria-hidden] { opacity: 0.6; margin-inline: 0.4em; }
-.hero-plats { display: block; font-size: 0.8em; margin-top: 0.3rem; }
+.hero-plats { display: block; font-size: 0.8em; margin-top: 0.15rem; }
 .hero-plats-streck { display: none; margin-left: 0.6em !important; }
 @media (min-width: 640px) {
     .hero-plats { display: inline; font-size: 1em; margin: 0; }
     .hero-plats-streck { display: inline; }
 }
 
-.hero .knapprad { justify-content: center; margin-top: 0.5rem; }
+/* Nedräkningen i heron, kompakt i mobilen */
+.hero .nedrakning { gap: 0.4rem; }
+.hero .nedrakning-etikett { font-size: clamp(1rem, 3.8vw, 1.4rem); }
+.hero .nedrakning-siffror { width: min(20rem, 100%); gap: 0.4rem; }
+.hero .nedrakning-siffror li { padding: 0.4rem 0.2rem 0.35rem; }
+.hero .nedrakning-siffror strong { font-size: clamp(1.55rem, 7vw, 2.6rem); }
+.hero .nedrakning-siffror span { font-size: 0.66rem; margin-top: 0.2rem; }
+.hero .nedrakning.igang .nedrakning-fast { font-size: 0.72rem; letter-spacing: 0.1em; }
 
-/* Dator: loggan, datumet och nedräkningen i ett band längst ner, så att
-   bilden syns ovanför (samma upplägg som delningsbilden). */
+/* Knapparna sida vid sida, även i mobilen */
+.hero .knapprad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: min(26rem, 100%);
+    margin-top: 0.2rem;
+}
+.hero .knapp {
+    min-height: 2.9rem;
+    padding: 0.55rem 0.5rem;
+    font-size: clamp(0.8rem, 3.4vw, 1rem);
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+
+/* Surfplatta: lite större */
+@media (min-width: 640px) {
+    .hero { padding-bottom: 2rem; }
+    .hero-innehall { gap: 0.9rem; }
+    .hero-logga img { width: min(26rem, 60vw, 42svh); }
+    .hero .nedrakning-siffror { width: min(24rem, 100%); }
+    .hero .knapprad { width: auto; grid-template-columns: auto auto; gap: 0.75rem; }
+    .hero .knapp { padding: 0.7rem 1.5rem; font-size: 1rem; letter-spacing: 0.08em; }
+}
+
+/* Dator: loggan och datumet till vänster, nedräkningen och knapparna till
+   höger, i ett band längst ner så att bilden syns ovanför (samma upplägg
+   som delningsbilden). */
 @media (min-width: 900px) {
-    .hero { padding: 8rem 0 3.5rem; min-height: min(100svh - 7rem, 54rem); }
-    .hero-bild img { object-position: 50% 100%; }
+    .hero { padding: 2rem 0 2.5rem; }
+    .hero-bild img { object-position: 50% 42%; }
     .hero::after {
         background: linear-gradient(180deg, rgba(10, 10, 10, 0.12) 0%, rgba(10, 10, 10, 0.2) 45%, rgba(10, 10, 10, 0.88) 78%, rgba(10, 10, 10, 0.96) 100%);
     }
@@ -593,10 +658,13 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
         gap: 0.75rem 3rem;
     }
     .hero-logga { grid-area: logga; }
-    .hero-logga img { width: min(27rem, 34vw); }
-    .hero-datum { grid-area: datum; font-size: clamp(1rem, 1.6vw, 1.35rem); }
-    .hero .nedrakning { grid-area: nedrakning; justify-items: end; }
-    .hero .nedrakning-siffror { width: 22rem; }
+    .hero-logga img { width: min(27rem, 34vw, 50svh); }
+    .hero-datum { grid-area: datum; font-size: clamp(1rem, 1.6vw, 1.35rem); letter-spacing: 0.18em; }
+    .hero .nedrakning { grid-area: nedrakning; justify-items: end; gap: 0.6rem; }
+    .hero .nedrakning-siffror { width: 22rem; gap: 0.5rem; }
+    .hero .nedrakning-siffror li { padding: 0.6rem 0.25rem 0.5rem; }
+    .hero .nedrakning-siffror strong { font-size: 2.6rem; }
+    .hero .nedrakning-siffror span { font-size: 0.72rem; }
     .hero .knapprad { grid-area: knappar; justify-content: flex-end; margin-top: 0; }
 }
 
@@ -611,6 +679,41 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
 .sidtopp .ingress { color: #e2e2e2; }
 @media (min-width: 900px) {
     .sidtopp { padding: 10rem 0 4rem; }
+}
+
+/* Stor biljettknapp under toppen på undersidorna (RV-BILJETTKNAPP).
+   I mobilen går den kant i kant över hela skärmen. */
+.biljettknapp-band {
+    background: var(--kol);
+    padding: 1rem 0;
+}
+.biljettknapp-band .matt { width: 100%; }
+.biljettknapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    width: 100%;
+    min-height: 4.25rem;
+    padding: 1rem var(--kant);
+    background: var(--vit);
+    color: var(--kol);
+    font-family: var(--rubrik);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 5.4vw, 2rem);
+    letter-spacing: 0.1em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+.biljettknapp span { transition: transform 0.15s ease; }
+.biljettknapp:hover { background: var(--sand); }
+.biljettknapp:hover span { transform: translateX(0.25em); }
+@media (min-width: 640px) {
+    .biljettknapp-band { padding: 2.25rem 0; }
+    .biljettknapp-band .matt { width: min(var(--bredd), 100% - 2 * var(--kant)); }
+    .biljettknapp { min-height: 5.5rem; border-radius: var(--radie); }
 }
 
 /* ---------- 8. Nedräkningen ---------- */
