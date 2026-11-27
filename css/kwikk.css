@@ -1,0 +1,198 @@
+/* ==========================================================================
+   KWIKK – BILJETTBUTIKEN
+   Stilar för Kwikk-butikerna på biljetter.html. Laddas bara där.
+
+   Reglerna gäller alla Kwikk-butiker inne i .butik, så nästa års butik
+   (t.ex. rivervalley-2028) får samma utseende utan ändringar här.
+   Kwikk har egna stilar med hög specificitet, därför !important.
+   ========================================================================== */
+
+.butik { margin-top: 2.5rem; }
+
+.butik [id^="kwikk_mws_"] {
+    background: transparent !important;
+    color: var(--kol) !important;
+    font-family: var(--text) !important;
+}
+
+/* Kwikks rubrik, beskrivning, fyllnadsrutor, artikelnummer och sidfot
+   behövs inte – sidan har egna rubriker och texter. */
+.butik [id^="kwikk_mws_"] .tag-header,
+.butik [id^="kwikk_mws_"] .product-container-end-wrap,
+.butik [id^="kwikk_mws_"] > .col-12,
+.butik [id^="kwikk_mws_"] .minifooter,
+.butik [id^="kwikk_mws_"] .title-container i {
+    display: none !important;
+}
+
+/* En biljett per rad */
+.butik [id^="kwikk_mws_"] .grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Kortet: vitt som biljettstubbarna */
+.butik [id^="kwikk_mws_"] .product-container {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--vit) !important;
+    color: var(--kol) !important;
+    border: 0 !important;
+    border-radius: var(--radie) !important;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.3) !important;
+}
+.butik [id^="kwikk_mws_"] .desc-container {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+}
+.butik [id^="kwikk_mws_"] .item-body {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem 2rem;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 1.25rem 1.4rem !important;
+    background: transparent !important;
+    border: 0 !important;
+    text-align: left !important;
+}
+
+/* Namn */
+.butik [id^="kwikk_mws_"] .title-container {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.butik [id^="kwikk_mws_"] p.heading {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--rubrik) !important;
+    font-weight: 700 !important;
+    font-size: 1.55rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+    color: var(--kol) !important;
+}
+
+/* Beskrivning */
+.butik [id^="kwikk_mws_"] .summary__desc,
+.butik [id^="kwikk_mws_"] .summary__desc .desc {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--text) !important;
+    font-size: 0.95rem !important;
+    line-height: 1.55 !important;
+    color: var(--black) !important;
+    max-width: 40rem;
+}
+
+/* Pris och knapp: en rad med streckad kant, som foten på stubbarna */
+.butik [id^="kwikk_mws_"] .price-btn-container {
+    width: auto !important;
+    margin: 0.5rem 0 0 !important;
+    padding: 0.9rem 0 0 !important;
+    border-top: 2px dashed var(--linje-mork) !important;
+    background: transparent !important;
+}
+.butik [id^="kwikk_mws_"] .price-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1rem 1.5rem !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+.butik [id^="kwikk_mws_"] .price-tag {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-family: var(--rubrik) !important;
+    font-weight: 700 !important;
+    font-size: 1.6rem !important;
+    line-height: 1 !important;
+    letter-spacing: 0.02em !important;
+    color: var(--kol) !important;
+    white-space: nowrap !important;
+}
+.butik [id^="kwikk_mws_"] kwikk,
+.butik [id^="kwikk_mws_"] .comet__wrap {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Köpknappen: som sajtens mörka knappar */
+.butik [id^="kwikk_mws_"] .comet__btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 3rem !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0.7rem 1.5rem !important;
+    border: 2px solid var(--kol) !important;
+    border-radius: var(--radie) !important;
+    background: var(--kol) !important;
+    color: var(--vit) !important;
+    font-family: var(--rubrik) !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.butik [id^="kwikk_mws_"] .comet__btn:hover,
+.butik [id^="kwikk_mws_"] .comet__btn:focus-visible {
+    background: transparent !important;
+    color: var(--kol) !important;
+}
+.butik [id^="kwikk_mws_"] .comet__btn * { color: inherit !important; }
+
+/* Bredare skärm: namn och text till vänster, pris och knapp till höger */
+@media (min-width: 760px) {
+    .butik [id^="kwikk_mws_"] .item-body {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "namn kop"
+            "text kop";
+        align-items: center;
+        padding: 1.4rem 1.75rem !important;
+    }
+    .butik [id^="kwikk_mws_"] .title-container { grid-area: namn; }
+    .butik [id^="kwikk_mws_"] .summary__desc { grid-area: text; }
+    .butik [id^="kwikk_mws_"] .price-btn-container {
+        grid-area: kop;
+        margin: 0 !important;
+        padding: 0 0 0 1.75rem !important;
+        border-top: 0 !important;
+        border-left: 2px dashed var(--linje-mork) !important;
+        align-self: stretch;
+        display: flex !important;
+        align-items: center !important;
+    }
+}
+
+/* Medan butiken laddas, och om den är tom (t.ex. om klockan på datorn går
+   före och Kwikk inte har öppnat än) */
+.butik-tom {
+    margin-top: 1rem;
+    text-align: center;
+}
