@@ -38,8 +38,8 @@
     <!-- RV-EVENT-DATA START
          Strukturerad data för Google och AI-sök. Håll datum, plats och
          beskrivning i synk med program.html, som har samma block.
-         När biljetterna släpps: lägg till "offers". När artisterna är klara:
-         lägg till "performer". -->
+         "offers" = festivalpassen i Kwikk (priser och släpptid, se README).
+         När artisterna är klara: lägg till "performer". -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -89,11 +89,17 @@
               "@type": "PostalAddress",
               "streetAddress": "Boggbergets festplats, Evertsberg",
               "addressLocality": "Älvdalen",
-            "addressRegion": "Dalarna",
+              "addressRegion": "Dalarna",
               "addressCountry": "SE"
             },
             "geo": { "@type": "GeoCoordinates", "latitude": 61.13076, "longitude": 13.972088 }
           },
+          "offers": [
+            { "@type": "Offer", "name": "3-dagarspass", "price": "1000", "priceCurrency": "SEK", "url": "https://www.rivervalley.se/biljetter.html", "availability": "https://schema.org/InStock", "validFrom": "2026-12-01T12:00:00+01:00" },
+            { "@type": "Offer", "name": "Dagpass torsdag 1 juli", "price": "250", "priceCurrency": "SEK", "url": "https://www.rivervalley.se/biljetter.html", "availability": "https://schema.org/InStock", "validFrom": "2026-12-01T12:00:00+01:00" },
+            { "@type": "Offer", "name": "Dagpass fredag 2 juli", "price": "495", "priceCurrency": "SEK", "url": "https://www.rivervalley.se/biljetter.html", "availability": "https://schema.org/InStock", "validFrom": "2026-12-01T12:00:00+01:00" },
+            { "@type": "Offer", "name": "Dagpass lördag 3 juli", "price": "495", "priceCurrency": "SEK", "url": "https://www.rivervalley.se/biljetter.html", "availability": "https://schema.org/InStock", "validFrom": "2026-12-01T12:00:00+01:00" }
+          ],
           "organizer": { "@id": "https://www.rivervalley.se/#organisation" }
         }
       ]
@@ -432,7 +438,7 @@
             </div>
             <div class="sidfot-botten">
                 <p>River Valley Countryfestival arrangeras av Vildbyn i Älvdalen, som också står bakom <a href="https://backwoodsfestival.se/" rel="noopener">Backwoods Festival</a>.</p>
-                <p>&copy; 2026 River Valley Countryfestival. Foto: Tobbe Nilsson. Sajten sätter inga cookies.</p>
+                <p>&copy; 2026 River Valley Countryfestival. Foto: Tobbe Nilsson. Sajten sätter inga egna cookies – bara biljettbutiken (Kwikk) gör det, för att köpet ska fungera.</p>
             </div>
         </div>
     </footer>

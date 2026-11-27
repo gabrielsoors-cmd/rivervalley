@@ -1,10 +1,13 @@
 /* ==========================================================================
    RIVER VALLEY COUNTRYFESTIVAL – JAVASCRIPT
    1. Mobilmenyn
-   2. Nedräkningen (biljettsläpp → festivalstart)
+   2. Nedräkningen (biljettsläpp → festivalstart), nyhetsbandet och
+      biljettbutiken (Kwikk), som öppnar vid biljettsläppet
    3. Förstora bilder (galleriet)
    4. Kartan (laddas först vid klick)
-   Sajten sätter inga cookies och har ingen spårning. Google-kartan laddas
+   Sajten sätter inga egna cookies och har ingen spårning. Biljettbutiken
+   (Kwikk, med Stripe för kort) sätter de cookies som behövs för köpet,
+   och bara på biljetter.html efter biljettsläppet. Google-kartan laddas
    bara om besökaren själv klickar på den.
    ========================================================================== */
 
@@ -226,6 +229,74 @@
         uppdatera();
         setInterval(uppdatera, 1000);
     }
+
+    /* ---------- Biljettbutiken (RV-BUTIK) ----------
+       Kwikk-butikerna på biljetter.html ([data-butik]) laddas först när
+       biljetterna är släppta. Före släppet syns platshållaren, och står sidan
+       öppen när klockan slår öppnar butiken av sig själv. Samtidigt byts
+       texter med data-efter-slapp (t.ex. "Släpps 1/12" → priset).
+       Knapparna är också låsta i Kwikk till samma tid, så ingen kan köpa för
+       tidigt även om datorns klocka går fel. */
+    var KWIKK_KONTO = '10535';   // Vildbyn AB
+    var butiker = Array.prototype.slice.call(document.querySelectorAll('[data-butik]'));
+    var efterSlapp = Array.prototype.slice.call(document.querySelectorAll('[data-efter-slapp]'));
+
+    // "River Valley 2027 – 3-dagarspass" → "3-dagarspass". Hela namnet står
+    // kvar i varukorgen och på kvittot, så festivalerna går att skilja åt där.
+    function kortaNamn(rot) {
+        Array.prototype.forEach.call(rot.querySelectorAll('p.heading'), function (p) {
+            var kort = p.textContent.replace(/^\s*River Valley \d{4}\s*[–-]\s*/, '');
+            if (kort !== p.textContent) p.textContent = kort;
+        });
+    }
+
+    function oppnaButik(el) {
+        if (el.getAttribute('data-oppnad')) return;
+        el.setAttribute('data-oppnad', '');
+        var tagg = el.getAttribute('data-butik');
+        var vantar = el.querySelector('.butik-vantar');
+        var hylla = el.querySelector('.butik-hylla');
+        var tom = el.querySelector('.butik-tom');
+        if (!hylla) return;
+
+        var rot = document.createElement('div');
+        rot.id = 'kwikk_mws_' + KWIKK_KONTO + '_' + tagg;
+        var skript = document.createElement('script');
+        skript.src = 'https://butik.kwikk.se/' + KWIKK_KONTO + '/' + tagg + '/kwikk.inline_mws.js';
+        hylla.appendChild(skript);
+        hylla.appendChild(rot);
+        if (vantar) vantar.hidden = true;
+        hylla.hidden = false;
+
+        if (window.MutationObserver) {
+            new MutationObserver(function () { kortaNamn(rot); })
+                .observe(rot, { childList: true, subtree: true });
+        }
+        // Tom butik efter en stund? Då går datorns klocka troligen före
+        // Kwikks, eller så laddades butiken inte. Be besökaren ladda om.
+        setTimeout(function () {
+            if (tom && !rot.querySelector('[id^="product_container_"]')) tom.hidden = false;
+        }, 10000);
+    }
+
+    function biljetternaSlapps() {
+        efterSlapp.forEach(function (el) { el.textContent = el.getAttribute('data-efter-slapp'); });
+        butiker.forEach(oppnaButik);
+    }
+
+    if ((butiker.length || efterSlapp.length) && !isNaN(slapp)) {
+        if (Date.now() >= slapp) {
+            biljetternaSlapps();
+        } else {
+            var vantaPaSlapp = setInterval(function () {
+                // Två sekunders marginal mot Kwikks klocka
+                if (Date.now() >= slapp + 2000) { clearInterval(vantaPaSlapp); biljetternaSlapps(); }
+            }, 1000);
+        }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ladda-om]'), function (knapp) {
+        knapp.addEventListener('click', function () { window.location.reload(); });
+    });
 
     /* ---------- 3. Förstora bilder ----------
        Alla länkar med data-forstora öppnas i en ruta i stället för att

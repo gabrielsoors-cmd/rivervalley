@@ -15,7 +15,7 @@ Den gamla Wix-sajten ligger kvar på www.rivervalley.se tills ni byter.
 | Fil | Sida |
 | --- | --- |
 | `index.html` | Hem. Heron är exakt en skärmhöjd, så nedräkning och knappar syns utan skroll |
-| `biljetter.html` | Biljetter & camping (platser för Kwikk) |
+| `biljetter.html` | Biljetter & camping (Kwikk-butikerna) |
 | `program.html` | Program 2027, scener, tidigare artister, Open Stage |
 | `festivalen.html` | Om festivalen, aktiviteter, var med, press |
 | `boende.html` | Festivalcampen, boende i Evertsberg och Älvdalen |
@@ -33,8 +33,9 @@ Sök efter dessa för att hitta rätt ställe direkt:
 | --- | --- | --- |
 | `RV-SLAPP` | `js/main.js` | När biljetterna släpps (nedräkningen räknar hit) |
 | `RV-DATUM` | `js/main.js` | När festivalen öppnar och stänger |
-| `RV-BILJETTER` | `biljetter.html` | Biljettbutiken. Steg för steg när Kwikk är klart |
-| `RV-CAMPING` | `biljetter.html` | Bokning av campingplatser |
+| `RV-BILJETTER` | `biljetter.html` | Biljettbutiken (Kwikk), se Biljetterna nedan |
+| `RV-CAMPING` | `biljetter.html` | Campingbutiken (Kwikk) |
+| `RV-BUTIK` | `js/main.js` | Laddar Kwikk-butikerna vid biljettsläppet |
 | `RV-PROGRAM` | `program.html` | Dagarna, artisterna och öppettiderna |
 | `RV-EVENT-DATA` | `index.html`, `program.html` | Strukturerad data för Google och AI-sök (datum, plats, koordinater) |
 | `RV-PRESS` | `festivalen.html` | Pressarkivet, en lista per år |
@@ -72,11 +73,57 @@ efteråt döljs den. Tiderna skrivs med svensk tidszon, så den visar rätt äve
 för besökare utomlands. Utan JavaScript syns texten "Biljettsläpp 1 december
 kl. 12.00".
 
-## När biljetterna släpps
+## Biljetterna (Kwikk)
 
-Steg för steg står i kommentaren under `RV-BILJETTER` i `biljetter.html`.
-Se till att Kwikk-butiken är inlagd innan 1 december kl. 12.00, annars säger
-nedräkningen "Biljetterna är ute!" medan sidan fortfarande visar platshållaren.
+Biljetterna säljs i Kwikk, på kontot **Vildbyn AB (10535)**. Samma konto säljer
+biljetter till alla Vildbyns festivaler, så allt för River Valley är märkt:
+
+- **Mini-webbshoppar:** `rivervalley-2027` (festivalpass) och
+  `rivervalley-2027-camping` (ställplatser). De ligger som två butiker på
+  `biljetter.html`, men delar varukorg.
+- **Artikelnummer:** börjar med `rv27-` (t.ex. `rv27-pass-3d`,
+  `rv27-camp-el-2`). Backwoods kan använda `bw27-` och egna butiker.
+- **Namn:** börjar med "River Valley 2027 – …", så det syns i varukorgen, på
+  kvittot och i rapporterna. På sajten kortas namnet till t.ex. "3-dagarspass".
+
+| Artikelnr | Namn | Pris | Moms | Biljett |
+|---|---|---|---|---|
+| `rv27-pass-3d` | 3-dagarspass | 1 000 kr | 6 % | Stämpelkort, 3 stämplar, 14 tim per stämpel |
+| `rv27-dag-tors` | Torsdag 1 juli | 250 kr | 6 % | Engångsbiljett, giltig 18 tim efter blipp |
+| `rv27-dag-fre` | Fredag 2 juli | 495 kr | 6 % | Engångsbiljett, 18 tim |
+| `rv27-dag-lor` | Lördag 3 juli | 495 kr | 6 % | Engångsbiljett, 18 tim |
+| `rv27-pass-3d-65` | 3-dagarspass 65+ | 695 kr | 6 % | Stämpelkort, 3 stämplar, 14 tim |
+| `rv27-dag-fre-65` | Fredag 2 juli 65+ | 295 kr | 6 % | Engångsbiljett, 18 tim |
+| `rv27-dag-lor-65` | Lördag 3 juli 65+ | 295 kr | 6 % | Engångsbiljett, 18 tim |
+| `rv27-camp-el-2` | Ställplats med el, 2 dygn | 1 000 kr | 12 % | Engångsbiljett, 2 dygn. Max 25 st |
+| `rv27-camp-el-3` | Ställplats med el, 3 dygn | 1 450 kr | 12 % | Engångsbiljett, 3 dygn. Max 25 st |
+| `rv27-camp-utanel-2` | Ställplats utan el, 2 dygn | 900 kr | 12 % | Engångsbiljett, 2 dygn |
+| `rv27-camp-utanel-3` | Ställplats utan el, 3 dygn | 1 250 kr | 12 % | Engångsbiljett, 3 dygn |
+
+- **Moms:** entré till festivalen räknas som konsert, 6 %. Ställplats på
+  camping är 12 %.
+- **Släpp:** alla knappar har "Visas från" 1 december 2026 kl. 12.00 i Kwikk,
+  så de går inte att köpa tidigare även om någon hittar länken.
+- **Giltighet:** festivalbiljetterna gäller från kl. 00.00 på sin dag
+  (3-dagarspassen från 1 juli) och alla biljetter slutar gälla 4 juli kl. 23.59.
+  Då går de inte att använda på en annan av Vildbyns festivaler.
+- **Biljettbilden:** River Valley-bakgrunden från förra årets biljetter.
+  Den ligger på det gamla Kwikk-kontot (10094). Stängs det kontot: ladda upp
+  en ny bakgrund (500 × 760 px) på knapparna.
+
+På sajten (`RV-BILJETTER` och `RV-CAMPING` i `biljetter.html`, `RV-BUTIK` i
+`js/main.js`) laddas butikerna först vid `RV-SLAPP`. Före släppet syns en
+platshållare, och står sidan öppen när klockan slår öppnar butiken av sig
+själv. Samtidigt byts texter med `data-efter-slapp`, t.ex. "Släpps 1/12" mot
+priset. Stilarna står i `css/kwikk.css`.
+
+**Efter släppet:** byt "släpps 1 december" mot "ute nu" i metatexterna
+(`biljetter.html`, `index.html`), `festivalen.html`, `galleri.html`,
+`boende.html` och `llms.txt`. Sök på "släpps 1 december".
+
+**Nästa år:** skapa nya mini-webbshoppar och knappar i Kwikk (kopiera med
+"Duplicera"), byt namnen i `data-butik` och `<noscript>` i `biljetter.html`,
+och ändra `RV-SLAPP`.
 
 ## Öppettider och åldersgräns
 
@@ -180,4 +227,6 @@ Skriptet bygger albumen och bildlistan i `sitemap.xml`. Alla länkar med
 
 ## Cookies
 
-Sajten sätter inga cookies och har ingen spårning.
+Sajten sätter inga egna cookies och har ingen spårning. Biljettbutiken
+(Kwikk, och Stripe för kortbetalning) sätter de cookies som behövs för köpet,
+bara på `biljetter.html` efter biljettsläppet. Det står i sidfoten.
