@@ -22,9 +22,9 @@ ROT = pathlib.Path(__file__).resolve().parent.parent
 PARTIALS = ROT / '_build' / 'partials'
 
 # RV-ADRESS: 404-sidan visas på godtycklig adress och behöver därför
-# absoluta sökvägar. Medan sajten ligger på gabrielsoors-cmd.github.io/rivervalley/
-# är roten '/rivervalley/'. När www.rivervalley.se är kopplad: byt till '/'.
-BAS_404 = '/rivervalley/'
+# absoluta sökvägar. Sajten ligger på www.rivervalley.se, så roten är '/'.
+# (Medan den låg på gabrielsoors-cmd.github.io/rivervalley/ var den '/rivervalley/'.)
+BAS_404 = '/'
 
 DELAR = {
     'GEMENSAM-HEAD': 'head.html',

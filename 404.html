@@ -4,21 +4,15 @@
     <!-- RV:GEMENSAM-HEAD START -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- RV-UTKAST: ta bort raden nedan när sajten ersätter Wix-sajten på rivervalley.se -->
-    <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#111111">
-    <!-- RV-GSC: Google Search Console. Verifiera helst med en DNS-post (TXT) hos
-         domänleverantören, se README. Väljer ni HTML-taggen i stället: klistra in
-         koden från Search Console här, ta bort kommentarstecknen och kör
-         python3 _build/sync.py.
-    <meta name="google-site-verification" content="KOD-FRAN-SEARCH-CONSOLE">
-    -->
-    <link rel="preload" href="/rivervalley/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/rivervalley/fonts/bitter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/rivervalley/css/style.css">
-    <link rel="icon" href="/rivervalley/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/rivervalley/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/rivervalley/images/apple-touch-icon.png">
+    <!-- RV-GSC: Google Search Console verifieras med en TXT-post i DNS
+         (domänegendomen rivervalley.se), så ingen tagg behövs här. Se README. -->
+    <link rel="preload" href="/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bitter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <!-- RV:GEMENSAM-HEAD SLUT -->
     <title>Fel stig, partner | River Valley Countryfestival</title>
     <meta name="robots" content="noindex">
@@ -29,9 +23,9 @@
     <!-- RV-NYHET: nyhetsbandet högst upp. Det snurrar mellan flera budskap;
          texterna står under RV-NYHET i js/main.js. Budskapet nedan visas
          bara om JavaScript är avstängt. -->
-    <div class="nyhetsband" data-nyhet data-bas="/rivervalley/" role="region" aria-label="Nyheter">
+    <div class="nyhetsband" data-nyhet data-bas="/" role="region" aria-label="Nyheter">
         <div class="nyhet-scen">
-            <a class="nyhet aktiv" href="/rivervalley/biljetter.html">
+            <a class="nyhet aktiv" href="/biljetter.html">
                 <span class="nyhet-lang">Biljetter &amp; camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb! <strong>Mer info →</strong></span>
                 <span class="nyhet-kort">Biljettsläpp 1 december kl. 12.00 <strong>→</strong></span>
             </a>
@@ -39,19 +33,19 @@
     </div>
     <header class="sidhuvud">
         <div class="matt">
-            <a class="logga-lank" href="/rivervalley/" aria-label="River Valley Countryfestival, till startsidan">
-                <img src="/rivervalley/images/rv-logga-vit-600.webp" alt="River Valley Countryfestival" width="600" height="258">
+            <a class="logga-lank" href="/" aria-label="River Valley Countryfestival, till startsidan">
+                <img src="/images/rv-logga-vit-600.webp" alt="River Valley Countryfestival" width="600" height="258">
             </a>
             <button class="meny-knapp" type="button" aria-expanded="false" aria-controls="huvudmeny"><span class="streck" aria-hidden="true"></span>Meny</button>
             <nav id="huvudmeny" class="huvudmeny" aria-label="Huvudmeny">
                 <ul>
-                    <li><a href="/rivervalley/program.html" data-sida="program.html">Program</a></li>
-                    <li><a href="/rivervalley/festivalen.html" data-sida="festivalen.html">Festivalen</a></li>
-                    <li><a href="/rivervalley/boende.html" data-sida="boende.html">Boende</a></li>
-                    <li><a href="/rivervalley/praktisk-info.html" data-sida="praktisk-info.html">Praktisk info</a></li>
-                    <li><a href="/rivervalley/galleri.html" data-sida="galleri.html">Galleri</a></li>
-                    <li><a href="/rivervalley/kontakt.html" data-sida="kontakt.html">Kontakt</a></li>
-                    <li class="meny-biljetter"><a href="/rivervalley/biljetter.html" data-sida="biljetter.html">Biljetter</a></li>
+                    <li><a href="/program.html" data-sida="program.html">Program</a></li>
+                    <li><a href="/festivalen.html" data-sida="festivalen.html">Festivalen</a></li>
+                    <li><a href="/boende.html" data-sida="boende.html">Boende</a></li>
+                    <li><a href="/praktisk-info.html" data-sida="praktisk-info.html">Praktisk info</a></li>
+                    <li><a href="/galleri.html" data-sida="galleri.html">Galleri</a></li>
+                    <li><a href="/kontakt.html" data-sida="kontakt.html">Kontakt</a></li>
+                    <li class="meny-biljetter"><a href="/biljetter.html" data-sida="biljetter.html">Biljetter</a></li>
                 </ul>
                 <ul class="sociala meny-sociala" aria-label="Följ oss">
                     <li><a href="https://www.instagram.com/rivervalley_countryfestival/" rel="noopener">Instagram ↗</a></li>
@@ -69,8 +63,8 @@
                 <h1 class="western">Fel stig, partner.</h1>
                 <p class="ingress">Sidan du letar efter finns inte här. Kanske har den flyttat, eller så red du lite fel i dalen.</p>
                 <div class="knapprad knapprad--mitten">
-                    <a class="knapp" href="/rivervalley/">Till startsidan</a>
-                    <a class="knapp knapp--linje" href="/rivervalley/biljetter.html">Biljetter &amp; camping</a>
+                    <a class="knapp" href="/">Till startsidan</a>
+                    <a class="knapp knapp--linje" href="/biljetter.html">Biljetter &amp; camping</a>
                 </div>
             </div>
         </section>
@@ -81,7 +75,7 @@
         <div class="matt">
             <div class="sidfot-grid">
                 <div>
-                    <img src="/rivervalley/images/rv-logga-vit-600.webp" alt="River Valley Countryfestival" width="600" height="258" loading="lazy">
+                    <img src="/images/rv-logga-vit-600.webp" alt="River Valley Countryfestival" width="600" height="258" loading="lazy">
                     <p class="sidfot-datum">1–3 juli 2027</p>
                     <p>Boggbergets festplats, Evertsberg, Älvdalen</p>
                     <ul class="sociala" aria-label="Följ oss">
@@ -92,19 +86,19 @@
                 <div>
                     <h2>Festivalen</h2>
                     <ul>
-                        <li><a href="/rivervalley/biljetter.html">Biljetter &amp; camping</a></li>
-                        <li><a href="/rivervalley/program.html">Program</a></li>
-                        <li><a href="/rivervalley/festivalen.html">Om festivalen</a></li>
-                        <li><a href="/rivervalley/boende.html">Boende</a></li>
+                        <li><a href="/biljetter.html">Biljetter &amp; camping</a></li>
+                        <li><a href="/program.html">Program</a></li>
+                        <li><a href="/festivalen.html">Om festivalen</a></li>
+                        <li><a href="/boende.html">Boende</a></li>
                     </ul>
                 </div>
                 <div>
                     <h2>Bra att veta</h2>
                     <ul>
-                        <li><a href="/rivervalley/praktisk-info.html">Praktisk info</a></li>
-                        <li><a href="/rivervalley/galleri.html">Bilder från tidigare år</a></li>
-                        <li><a href="/rivervalley/festivalen.html#var-med">Jobba eller sälj hos oss</a></li>
-                        <li><a href="/rivervalley/kontakt.html">Kontakt</a></li>
+                        <li><a href="/praktisk-info.html">Praktisk info</a></li>
+                        <li><a href="/galleri.html">Bilder från tidigare år</a></li>
+                        <li><a href="/festivalen.html#var-med">Jobba eller sälj hos oss</a></li>
+                        <li><a href="/kontakt.html">Kontakt</a></li>
                     </ul>
                 </div>
                 <div>
@@ -124,7 +118,7 @@
         </div>
     </footer>
 
-    <script src="/rivervalley/js/main.js" defer></script>
+    <script src="/js/main.js" defer></script>
     <!-- RV:SIDFOT SLUT -->
 </body>
 </html>

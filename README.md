@@ -6,9 +6,8 @@ festplats i Evertsberg, Älvdalen. Arrangeras av Vildbyn.
 Vanlig HTML och CSS på GitHub Pages, utan byggsteg. Allt som pushas till `main`
 går live direkt.
 
-**Läge just nu: utkast.** Sajten ligger på
-`gabrielsoors-cmd.github.io/rivervalley/` och är dold för Google (`noindex`).
-Den gamla Wix-sajten ligger kvar på www.rivervalley.se tills ni byter.
+Sajten ligger på **www.rivervalley.se** (se Domänen nedan) och ersätter den
+gamla Wix-sajten.
 
 ## Sidor
 
@@ -40,10 +39,9 @@ Sök efter dessa för att hitta rätt ställe direkt:
 | `RV-EVENT-DATA` | `index.html`, `program.html` | Strukturerad data för Google och AI-sök (datum, plats, koordinater) |
 | `RV-PRESS` | `festivalen.html` | Pressarkivet, en lista per år |
 | `RV-KARTA` | `praktisk-info.html` | Kartan och koordinaterna till Boggberget |
-| `RV-GSC` | `_build/partials/head.html` | Plats för Google Search Consoles verifieringstagg |
+| `RV-GSC` | `_build/partials/head.html` | Search Console (verifieras med DNS, ingen tagg) |
 | `RV-HERO` | `index.html` | Hero-bilden (traktorn med flaket, 2026). Samma bild ligger i delningsbilden |
 | `RV-FAQ-DATA` | `praktisk-info.html` | Vanliga frågor för Google |
-| `RV-UTKAST` | `_build/partials/head.html` | `noindex`, som döljer sajten för Google. Tas bort vid lansering |
 | `RV-NYHET` | `js/main.js`, `_build/partials/header.html` | Nyhetsbandet högst upp. Snurrar mellan flera budskap var femte sekund och pausar vid hover. Texterna och vilka som visas före släppet, efter släppet, under festivalen och efteråt står i `js/main.js` |
 | `RV-BILJETTKNAPP` | `program.html`, `festivalen.html`, `praktisk-info.html` | Stor knapp till biljetterna, kant i kant i mobilen |
 | `RV-ADRESS` | `_build/sync.py`, `_build/galleri.py`, `404.html` | Sajtens adress |
@@ -134,20 +132,26 @@ eller "Tider kommer" (sök på dem). Dagtid är alla åldrar välkomna, på kvä
 (även vanliga frågor i `RV-FAQ-DATA`), `RV-DATUM` i `js/main.js`,
 `startDate`/`endDate` i `RV-EVENT-DATA` och `llms.txt`.
 
-## Lansering (byta från Wix)
+## Domänen (www.rivervalley.se)
 
-1. Ta bort raden under `RV-UTKAST` i `_build/partials/head.html`.
-   Kör `python3 _build/sync.py`.
-2. Byt `BAS_404` i `_build/sync.py` och länkarna i `404.html` från
-   `/rivervalley/` till `/`.
-3. Lägg en fil `CNAME` i roten med texten `www.rivervalley.se`.
-4. Hos domänleverantören: peka `www` (CNAME) mot `gabrielsoors-cmd.github.io`
-   och apex-domänen (A-poster) mot GitHub Pages IP-adresser
-   (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153).
-5. I GitHub: Settings → Pages → Custom domain `www.rivervalley.se`, och
-   bocka i "Enforce HTTPS" när certifikatet är klart.
-6. Koppla Google Search Console (se nedan).
-7. Säg upp Wix-planen först när allt fungerar.
+Sajten ligger på GitHub Pages med domänen `www.rivervalley.se` (filen `CNAME`).
+DNS för rivervalley.se sköts av **Dala Datorer** (ns1/ns2.daladatorer.net),
+precis som backwoodsfestival.se. Posterna:
+
+| Namn | Typ | Värde |
+|---|---|---|
+| `rivervalley.se` | A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
+| `rivervalley.se` | AAAA | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
+| `www.rivervalley.se` | CNAME | `gabrielsoors-cmd.github.io.` |
+| `rivervalley.se` | TXT | `google-site-verification=…` (Search Console, se nedan) |
+
+E-posten (`howdy@rivervalley.se`) ligger hos Microsoft 365: MX, `autodiscover`
+och SPF-/MS-TXT-posterna ska aldrig röras när webbposterna ändras.
+
+I GitHub: Settings → Pages ska visa Custom domain `www.rivervalley.se`. Bocka i
+"Enforce HTTPS" när certifikatet är klart (oftast inom en timme efter att DNS
+pekar rätt). Säg upp Wix-planen först när allt fungerar, men koppla inte bort
+domänen i Wix innan DNS är ändrad.
 
 ## Google Search Console
 
@@ -155,21 +159,20 @@ Allt Google behöver finns redan: `sitemap.xml` (med alla sidor och
 galleribilder), `robots.txt` som pekar på sitemapen, `canonical` på varje sida
 och strukturerad data för festivalen och vanliga frågor.
 
-Koppla när domänen är flyttad och `RV-UTKAST` är borttaget (så länge
-`noindex` ligger kvar visar Google inga sidor):
+Egendomen är av typen **Domän** (`rivervalley.se`, räknar både www och utan
+www) och ligger på Gabriels Google-konto (gabriel.soors@gmail.com). Den
+verifieras med TXT-posten i tabellen ovan, så ingen kod behövs på sajten
+(`RV-GSC` i `_build/partials/head.html`).
 
-1. Gå till https://search.google.com/search-console och logga in med det
-   Google-konto som ska äga statistiken (gärna ett gemensamt för Vildbyn).
-2. Lägg till en egendom av typen **Domän** och skriv `rivervalley.se`. Då
-   räknas både www och utan www.
-3. Google visar en TXT-post. Lägg in den hos domänleverantören (samma ställe
-   som A- och CNAME-posterna) och klicka på Verifiera. Det kan ta några timmar.
-   (Vill ni hellre verifiera med en HTML-tagg: lägg in koden i `RV-GSC` i
-   `_build/partials/head.html`, kör `python3 _build/sync.py` och pusha.)
-4. Under **Webbplatskartor**: skicka in `https://www.rivervalley.se/sitemap.xml`.
-5. Under **URL-inspektion**: klistra in startsidan och klicka på
-   "Begär indexering" för att snabba på.
-6. Lägg till fler användare under Inställningar → Användare och behörigheter.
+När TXT-posten finns i DNS:
+
+1. Gå till https://search.google.com/search-console, välj `rivervalley.se` och
+   klicka på Verifiera. Det kan ta några timmar innan Google ser posten.
+2. Under **Webbplatskartor**: skicka in `https://www.rivervalley.se/sitemap.xml`.
+3. Under **URL-inspektion**: klistra in startsidan och biljettsidan och klicka på
+   "Begär indexering".
+4. Lägg till fler användare (t.ex. Hannah) under Inställningar → Användare och
+   behörigheter.
 
 Statistiken (klick, visningar, sökord) börjar synas efter några dagar.
 
