@@ -4,7 +4,7 @@
    skärmar. Färger, typsnitt och mått står som variabler i :root – använd dem
    i stället för att skriva färgkoder direkt i komponenterna.
 
-   1. Typsnitt            8. Nedräkningen
+   1. Typsnitt            8. (ledig, nedräkningen togs bort 30 nov 2026)
    2. Variabler           9. Kort, listor och info
    3. Grund              10. Biljettstubbar
    4. Layout             11. Artistväggen
@@ -605,15 +605,6 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     .hero-plats-streck { display: inline; }
 }
 
-/* Nedräkningen i heron, kompakt i mobilen */
-.hero .nedrakning { gap: 0.4rem; }
-.hero .nedrakning-etikett { font-size: clamp(1rem, 3.8vw, 1.4rem); }
-.hero .nedrakning-siffror { width: min(20rem, 100%); gap: 0.4rem; }
-.hero .nedrakning-siffror li { padding: 0.4rem 0.2rem 0.35rem; }
-.hero .nedrakning-siffror strong { font-size: clamp(1.55rem, 7vw, 2.6rem); }
-.hero .nedrakning-siffror span { font-size: 0.66rem; margin-top: 0.2rem; }
-.hero .nedrakning.igang .nedrakning-fast { font-size: 0.72rem; letter-spacing: 0.1em; }
-
 /* Knapparna sida vid sida, även i mobilen */
 .hero .knapprad {
     display: grid;
@@ -635,14 +626,12 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     .hero { padding-bottom: 2rem; }
     .hero-innehall { gap: 0.9rem; }
     .hero-logga img { width: min(26rem, 60vw, 42svh); }
-    .hero .nedrakning-siffror { width: min(24rem, 100%); }
     .hero .knapprad { width: auto; grid-template-columns: auto auto; gap: 0.75rem; }
     .hero .knapp { padding: 0.7rem 1.5rem; font-size: 1rem; letter-spacing: 0.08em; }
 }
 
-/* Dator: loggan och datumet till vänster, nedräkningen och knapparna till
-   höger, i ett band längst ner så att bilden syns ovanför (samma upplägg
-   som delningsbilden). */
+/* Dator: loggan och datumet till vänster, knapparna till höger, i ett band
+   längst ner så att bilden syns ovanför (samma upplägg som delningsbilden). */
 @media (min-width: 900px) {
     .hero { padding: 2rem 0 2.5rem; }
     .hero-bild img { object-position: 50% 42%; }
@@ -651,7 +640,7 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     }
     .hero-innehall {
         grid-template-columns: 1fr auto;
-        grid-template-areas: "logga nedrakning" "datum knappar";
+        grid-template-areas: "logga ." "datum knappar";
         align-items: end;
         justify-items: start;
         text-align: left;
@@ -660,11 +649,6 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     .hero-logga { grid-area: logga; }
     .hero-logga img { width: min(27rem, 34vw, 50svh); }
     .hero-datum { grid-area: datum; font-size: clamp(1rem, 1.6vw, 1.35rem); letter-spacing: 0.18em; }
-    .hero .nedrakning { grid-area: nedrakning; justify-items: end; gap: 0.6rem; }
-    .hero .nedrakning-siffror { width: 22rem; gap: 0.5rem; }
-    .hero .nedrakning-siffror li { padding: 0.6rem 0.25rem 0.5rem; }
-    .hero .nedrakning-siffror strong { font-size: 2.6rem; }
-    .hero .nedrakning-siffror span { font-size: 0.72rem; }
     .hero .knapprad { grid-area: knappar; justify-content: flex-end; margin-top: 0; }
 }
 
@@ -715,69 +699,6 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     .biljettknapp-band .matt { width: min(var(--bredd), 100% - 2 * var(--kant)); }
     .biljettknapp { min-height: 5.5rem; border-radius: var(--radie); }
 }
-
-/* ---------- 8. Nedräkningen ---------- */
-.nedrakning {
-    display: grid;
-    justify-items: center;
-    gap: 0.75rem;
-    margin: 0;
-}
-.nedrakning-etikett {
-    font-family: var(--western);
-    font-size: clamp(1.1rem, 3.6vw, 1.4rem);
-    margin: 0;
-}
-.nedrakning-siffror {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
-    width: min(26rem, 100%);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.nedrakning-siffror li {
-    border: 1px solid var(--linje);
-    background: rgba(17, 17, 17, 0.55);
-    border-radius: var(--radie);
-    padding: 0.6rem 0.25rem 0.5rem;
-    text-align: center;
-}
-.nedrakning-siffror strong {
-    display: block;
-    font-family: var(--rubrik);
-    font-weight: 700;
-    font-size: clamp(1.9rem, 8vw, 2.8rem);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-.nedrakning-siffror span {
-    display: block;
-    font-family: var(--rubrik);
-    font-weight: 500;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--rok);
-    margin-top: 0.35rem;
-}
-.nedrakning-fast {
-    font-family: var(--rubrik);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin: 0;
-}
-/* Utan JavaScript visas bara den fasta texten */
-.nedrakning:not(.igang) .nedrakning-siffror,
-.nedrakning:not(.igang) .nedrakning-etikett { display: none; }
-.nedrakning.igang .nedrakning-fast { color: var(--rok); font-size: 0.85rem; }
-
-/* På ljus botten */
-.sektion--ljus .nedrakning-siffror li { background: var(--vit); border-color: var(--linje-mork); }
-.sektion--ljus .nedrakning-siffror span,
-.sektion--ljus .nedrakning.igang .nedrakning-fast { color: var(--black); }
 
 /* ---------- 9. Kort, listor och info ---------- */
 .kort-grid {
@@ -1328,7 +1249,6 @@ html.ljuslada-oppen { overflow: hidden; }
     .sidfot-botten { grid-template-columns: 1fr auto; }
 }
 
-.nedrakning--vanster { justify-items: start; }
 .stubbar--en { grid-template-columns: 1fr !important; }
 .stubb--kompakt { min-height: 0; }
 .sektion-topp--mitten .ingress,

@@ -14,7 +14,7 @@ Den gamla Wix-sajten ligger kvar på www.rivervalley.se tills ni byter.
 
 | Fil | Sida |
 | --- | --- |
-| `index.html` | Hem. Heron är exakt en skärmhöjd, så nedräkning och knappar syns utan skroll |
+| `index.html` | Hem. Heron är exakt en skärmhöjd, så knapparna syns utan skroll |
 | `biljetter.html` | Biljetter & camping (Kwikk-butikerna) |
 | `program.html` | Program 2027, scener, tidigare artister, Open Stage |
 | `festivalen.html` | Om festivalen, aktiviteter, var med, press |
@@ -31,7 +31,7 @@ Sök efter dessa för att hitta rätt ställe direkt:
 
 | Markering | Var | Vad |
 | --- | --- | --- |
-| `RV-SLAPP` | `js/main.js` | När biljetterna släpps (nedräkningen räknar hit) |
+| `RV-SLAPP` | `js/main.js` | När biljetterna släpps (styr nyhetsbandet och när butiken laddas) |
 | `RV-DATUM` | `js/main.js` | När festivalen öppnar och stänger |
 | `RV-BILJETTER` | `biljetter.html` | Biljettbutiken (Kwikk), se Biljetterna nedan |
 | `RV-CAMPING` | `biljetter.html` | Campingbutiken (Kwikk) |
@@ -62,17 +62,6 @@ Skriptet kopierar in delarna mellan markeringarna i varje sida och markerar
 aktuell sida i menyn. Mappen `_build` publiceras inte (GitHub Pages hoppar över
 mappar som börjar med understreck).
 
-## Nedräkningen
-
-Står i `js/main.js`. Före släppet räknar den ner till `RV-SLAPP`
-(1 december 2026 kl. 12.00). Efter släppet byter den till "Biljetterna är ute!"
-och räknar ner till festivalen. Öppettiderna är inte klara, så `RV-DATUM`
-räknar tills vidare till midnatt 1 juli. Byt till rätt klockslag när tiderna
-släpps. Under festivalen står det "Nu kör vi!", och
-efteråt döljs den. Tiderna skrivs med svensk tidszon, så den visar rätt även
-för besökare utomlands. Utan JavaScript syns texten "Biljettsläpp 1 december
-kl. 12.00".
-
 ## Biljetterna (Kwikk)
 
 Biljetterna säljs i Kwikk, på kontot **Vildbyn AB (10535)**. Samma konto säljer
@@ -102,8 +91,9 @@ biljetter till alla Vildbyns festivaler, så allt för River Valley är märkt:
 
 - **Moms:** entré till festivalen räknas som konsert, 6 %. Ställplats på
   camping är 12 %.
-- **Släpp:** alla knappar har "Visas från" 1 december 2026 kl. 12.00 i Kwikk,
-  så de går inte att köpa tidigare även om någon hittar länken.
+- **Släpp:** biljetterna släpptes i förväg, kvällen 30 november 2026. Knapparna
+  har ingen "Visas från"-tid i Kwikk. (Planen var 1 december kl. 12.00, och
+  nedräkningen på sajten togs bort samtidigt.)
 - **Giltighet:** festivalbiljetterna gäller från kl. 00.00 på sin dag
   (3-dagarspassen från 1 juli) och alla biljetter slutar gälla 4 juli kl. 23.59.
   Då går de inte att använda på en annan av Vildbyns festivaler.
@@ -112,14 +102,14 @@ biljetter till alla Vildbyns festivaler, så allt för River Valley är märkt:
   en ny bakgrund (500 × 760 px) på knapparna.
 
 På sajten (`RV-BILJETTER` och `RV-CAMPING` i `biljetter.html`, `RV-BUTIK` i
-`js/main.js`) laddas butikerna först vid `RV-SLAPP`. Före släppet syns en
-platshållare, och står sidan öppen när klockan slår öppnar butiken av sig
-själv. Samtidigt byts texter med `data-efter-slapp`, t.ex. "Släpps 1/12" mot
-priset. Stilarna står i `css/kwikk.css`.
+`js/main.js`) laddas butikerna när sidan öppnas. Stilarna står i
+`css/kwikk.css`. Om butiken är tom efter tio sekunder (t.ex. om Kwikk krånglar)
+visas "Ladda om sidan".
 
-**Efter släppet:** byt "släpps 1 december" mot "ute nu" i metatexterna
-(`biljetter.html`, `index.html`), `festivalen.html`, `galleri.html`,
-`boende.html` och `llms.txt`. Sök på "släpps 1 december".
+Vill ni låsa ett släpp nästa år: sätt `RV-SLAPP` i framtiden, lägg tillbaka en
+platshållare (`class="butik-vantar"`) i butikerna och sätt "Visas från" på
+knapparna i Kwikk. Då öppnar butiken av sig själv när klockan slår, och texter
+med `data-efter-slapp` byts samtidigt.
 
 **Nästa år:** skapa nya mini-webbshoppar och knappar i Kwikk (kopiera med
 "Duplicera"), byt namnen i `data-butik` och `<noscript>` i `biljetter.html`,
@@ -192,7 +182,7 @@ Skriptet bygger albumen och bildlistan i `sitemap.xml`. Alla länkar med
 - Delningsbilden för Facebook m.fl. är `images/og-river-valley-2027.jpg`
   (1200 × 630): traktorbilden från 2026 med loggan och datumet i ett band
   längst ner. Byter ni hero-bild, gör en ny delningsbild i samma stil.
-- Heron på datorn har loggan, datumet och nedräkningen i ett band längst ner
+- Heron på datorn har loggan, datumet och knapparna i ett band längst ner
   så att bilden syns ovanför. Beskärningen styrs av `object-position` under
   `.hero-bild` i `css/style.css`.
 - Loggan finns i vitt och svart: `images/rv-logga-vit-*.webp`,
