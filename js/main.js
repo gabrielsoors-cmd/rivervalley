@@ -1,13 +1,12 @@
 /* ==========================================================================
    RIVER VALLEY COUNTRYFESTIVAL – JAVASCRIPT
    1. Mobilmenyn
-   2. Nedräkningen (biljettsläpp → festivalstart), nyhetsbandet och
-      biljettbutiken (Kwikk), som öppnar vid biljettsläppet
+   2. Nyhetsbandet och biljettbutiken (Kwikk)
    3. Förstora bilder (galleriet)
    4. Kartan (laddas först vid klick)
    Sajten sätter inga egna cookies och har ingen spårning. Biljettbutiken
    (Kwikk, med Stripe för kort) sätter de cookies som behövs för köpet,
-   och bara på biljetter.html efter biljettsläppet. Google-kartan laddas
+   och bara på biljetter.html. Google-kartan laddas
    bara om besökaren själv klickar på den.
    ========================================================================== */
 
@@ -15,12 +14,14 @@
     'use strict';
 
     /* ---------- Inställningar ----------
-       RV-SLAPP: när biljetterna släpps. RV-DATUM: när festivalen öppnar och
-       stänger. Skriv tiden med svensk tidszon på slutet: +01:00 på vintern,
+       RV-SLAPP: när biljetterna släpps (styr nyhetsbandet och när butiken
+       laddas). Biljetterna 2027 släpptes i förväg, kvällen 30 november.
+       RV-DATUM: när festivalen öppnar och stänger (styr nyhetsbandet).
+       Skriv tiden med svensk tidszon på slutet: +01:00 på vintern,
        +02:00 på sommaren. */
-    var BILJETTSLAPP = '2026-12-01T12:00:00+01:00';    // RV-SLAPP
-    // Öppettiderna är inte klara. Tills vidare räknar den till midnatt 1 juli.
-    // Byt till rätt klockslag när tiderna släpps (t.ex. T18:00:00+02:00).
+    var BILJETTSLAPP = '2026-11-30T23:30:00+01:00';    // RV-SLAPP
+    // Öppettiderna är inte klara. Byt till rätt klockslag när tiderna släpps
+    // (t.ex. T18:00:00+02:00).
     var FESTIVAL_START = '2027-07-01T00:00:00+02:00';  // RV-DATUM: torsdag
     var FESTIVAL_SLUT = '2027-07-04T03:00:00+02:00';   // RV-DATUM: natten mot söndag
 
@@ -73,57 +74,10 @@
     window.addEventListener('resize', matHero);
     window.addEventListener('load', matHero);
 
-    /* ---------- 2. Nedräkningen ----------
-       Före släppet: räknar ner till biljettsläppet.
-       Efter släppet: räknar ner till festivalen.
-       Under festivalen: "Nu kör vi!". Efteråt döljs siffrorna.
-       Utan JavaScript syns den fasta texten i .nedrakning-fast. */
-    var nedrakningar = Array.prototype.slice.call(document.querySelectorAll('[data-nedrakning]'));
+    /* ---------- 2. Tider ---------- */
     var slapp = Date.parse(BILJETTSLAPP);
     var start = Date.parse(FESTIVAL_START);
     var slut = Date.parse(FESTIVAL_SLUT);
-
-    function tvaSiffror(n) { return (n < 10 ? '0' : '') + n; }
-
-    function uppdatera() {
-        var nu = Date.now();
-        var mal, etikett;
-        if (nu < slapp) {
-            mal = slapp;
-            etikett = 'Biljetterna släpps om';
-        } else if (nu < start) {
-            mal = start;
-            etikett = 'Biljetterna är ute! Vi kör igång om';
-        } else if (nu < slut) {
-            mal = null;
-            etikett = 'Nu kör vi! Välkommen till Boggberget.';
-        } else {
-            mal = null;
-            etikett = '';
-        }
-
-        nedrakningar.forEach(function (el) {
-            var etikettEl = el.querySelector('.nedrakning-etikett');
-            var siffror = el.querySelector('.nedrakning-siffror');
-            var fast = el.querySelector('.nedrakning-fast');
-            if (etikettEl) etikettEl.textContent = etikett;
-            if (fast) fast.hidden = nu >= slapp;   // "Biljettsläpp 1 december" behövs inte efter släppet
-            if (!mal) {
-                if (siffror) siffror.hidden = true;
-                if (!etikett) el.hidden = true;
-                return;
-            }
-            var kvar = Math.max(0, Math.floor((mal - nu) / 1000));
-            var d = Math.floor(kvar / 86400);
-            var t = Math.floor((kvar % 86400) / 3600);
-            var m = Math.floor((kvar % 3600) / 60);
-            var s = kvar % 60;
-            el.querySelector('[data-enhet="dagar"]').textContent = d;
-            el.querySelector('[data-enhet="timmar"]').textContent = tvaSiffror(t);
-            el.querySelector('[data-enhet="minuter"]').textContent = tvaSiffror(m);
-            el.querySelector('[data-enhet="sekunder"]').textContent = tvaSiffror(s);
-        });
-    }
 
     /* ---------- Nyhetsbandet högst upp (RV-NYHET) ----------
        Snurrar mellan några korta budskap var femte sekund och stannar när
@@ -224,19 +178,12 @@
         }, SNURR_MS);
     }
 
-    if (nedrakningar.length && !isNaN(slapp)) {
-        nedrakningar.forEach(function (el) { el.classList.add('igang'); });
-        uppdatera();
-        setInterval(uppdatera, 1000);
-    }
-
     /* ---------- Biljettbutiken (RV-BUTIK) ----------
-       Kwikk-butikerna på biljetter.html ([data-butik]) laddas först när
-       biljetterna är släppta. Före släppet syns platshållaren, och står sidan
-       öppen när klockan slår öppnar butiken av sig själv. Samtidigt byts
-       texter med data-efter-slapp (t.ex. "Släpps 1/12" → priset).
-       Knapparna är också låsta i Kwikk till samma tid, så ingen kan köpa för
-       tidigt även om datorns klocka går fel. */
+       Kwikk-butikerna på biljetter.html ([data-butik]) laddas när
+       biljetterna är släppta (RV-SLAPP, redan passerat för 2027, så de laddas
+       direkt). Ligger RV-SLAPP i framtiden visas platshållaren
+       (.butik-vantar) tills dess, och står sidan öppen när klockan slår öppnar
+       butiken av sig själv. Texter med data-efter-slapp byts samtidigt. */
     var KWIKK_KONTO = '10535';   // Vildbyn AB
     var butiker = Array.prototype.slice.call(document.querySelectorAll('[data-butik]'));
     var efterSlapp = Array.prototype.slice.call(document.querySelectorAll('[data-efter-slapp]'));
