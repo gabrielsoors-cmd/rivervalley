@@ -7,6 +7,10 @@
    Kwikk har egna stilar med hög specificitet, därför !important.
    ========================================================================== */
 
+/* Kwikks egna stilmallar (shop.css) sätter sitt typsnitt (kwikk3) på hela
+   <body>, så resten av biljettsidan tappar vårt. Ta tillbaka det. */
+html body { font-family: var(--text) !important; }
+
 .butik { margin-top: 2.5rem; }
 
 .butik [id^="kwikk_mws_"] {
