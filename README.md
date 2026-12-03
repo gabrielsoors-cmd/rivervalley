@@ -33,7 +33,8 @@ Sök efter dessa för att hitta rätt ställe direkt:
 
 | Markering | Var | Vad |
 | --- | --- | --- |
-| `RV-SLAPP` | `js/main.js` | När biljetterna släpps (styr nyhetsbandet och när butiken laddas) |
+| `RV-SLAPP` | `_build/partials/head.html` | När biljetterna släpps (fredag 4 dec 2026 kl. 12.00). Styr nedräkningen, "Släpps kl. 12.00"-texterna, nyhetsbandet och när Kwikk-butiken laddas |
+| `RV-NEDRAKNING` | `index.html`, `biljetter.html`, `js/main.js`, `css/style.css` | Nedräkningen. `.bara-fore-slapp` syns bara före släppet, `.bara-efter-slapp` bara efter |
 | `RV-DATUM` | `js/main.js` | När festivalen öppnar och stänger |
 | `RV-BILJETTER` | `biljetter.html` | Biljettbutiken (Kwikk), se Biljetterna nedan |
 | `RV-CAMPING` | `biljetter.html` | Campingbutiken (Kwikk) |

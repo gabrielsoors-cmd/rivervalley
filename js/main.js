@@ -1,7 +1,8 @@
 /* ==========================================================================
    RIVER VALLEY COUNTRYFESTIVAL – JAVASCRIPT
    1. Mobilmenyn
-   2. Nyhetsbandet och biljettbutiken (Kwikk)
+   2. Nedräkningen till biljettsläppet, nyhetsbandet och biljettbutiken
+      (Kwikk), som öppnar av sig själv vid släppet
    3. Förstora bilder (galleriet)
    4. Kartan (laddas först vid klick)
    Sajten sätter inga egna cookies och har ingen spårning. Biljettbutiken
@@ -14,12 +15,14 @@
     'use strict';
 
     /* ---------- Inställningar ----------
-       RV-SLAPP: när biljetterna släpps (styr nyhetsbandet och när butiken
-       laddas). Biljetterna 2027 släpptes i förväg, kvällen 30 november.
+       RV-SLAPP: när biljetterna släpps. Tiden står i
+       _build/partials/head.html (window.RV_SLAPP), så att sidan redan innan
+       den här filen laddas vet om den ska visa nedräkningen. Ändra där och
+       kör python3 _build/sync.py. Värdet nedan används bara om det saknas.
        RV-DATUM: när festivalen öppnar och stänger (styr nyhetsbandet).
        Skriv tiden med svensk tidszon på slutet: +01:00 på vintern,
        +02:00 på sommaren. */
-    var BILJETTSLAPP = '2026-11-30T23:30:00+01:00';    // RV-SLAPP
+    var BILJETTSLAPP = window.RV_SLAPP || '2026-12-04T12:00:00+01:00';    // RV-SLAPP
     // Öppettiderna är inte klara. Byt till rätt klockslag när tiderna släpps
     // (t.ex. T18:00:00+02:00).
     var FESTIVAL_START = '2027-07-01T00:00:00+02:00';  // RV-DATUM: torsdag
@@ -84,6 +87,44 @@
     var start = Date.parse(FESTIVAL_START);
     var slut = Date.parse(FESTIVAL_SLUT);
 
+    // Går besökarens klocka fel (mer än en halv minut) rättar vi efter
+    // serverns klocka, så att nedräkningen och butiken öppnar rätt ändå.
+    var klockfel = 0;
+    function nu() { return Date.now() + klockfel; }
+    var foreSlapp = function () { return nu() < slapp; };
+
+    /* ---------- Nedräkningen (RV-NEDRAKNING) ----------
+       Före biljettsläppet har <html> klassen fore-slapp (sätts redan i
+       <head>). Då syns allt med .bara-fore-slapp (nedräkningen, "Släpps kl.
+       12.00", platshållarna i butiken) och allt med .bara-efter-slapp döljs.
+       Vid släppet tas klassen bort, nedräkningen försvinner, köpknapparna
+       kommer fram och Kwikk-butikerna laddas – utan att någon behöver ladda
+       om sidan. Utan JavaScript syns sidan som efter släppet. */
+    var nedrakningar = Array.prototype.slice.call(document.querySelectorAll('[data-nedrakning]'));
+    function tvaSiffror(n) { return (n < 10 ? '0' : '') + n; }
+    function uppdateraNedrakning() {
+        var kvar = Math.max(0, Math.floor((slapp - nu()) / 1000));
+        var d = Math.floor(kvar / 86400);
+        var t = Math.floor((kvar % 86400) / 3600);
+        var m = Math.floor((kvar % 3600) / 60);
+        var sek = kvar % 60;
+        nedrakningar.forEach(function (el) {
+            var dagar = el.querySelector('[data-enhet="dagar"]');
+            if (dagar) {
+                dagar.textContent = d;
+                dagar.parentNode.hidden = d === 0;   // mindre än ett dygn kvar: bara tim, min, sek
+            }
+            el.querySelector('[data-enhet="timmar"]').textContent = tvaSiffror(t);
+            el.querySelector('[data-enhet="minuter"]').textContent = tvaSiffror(m);
+            el.querySelector('[data-enhet="sekunder"]').textContent = tvaSiffror(sek);
+        });
+    }
+    if (nedrakningar.length && !isNaN(slapp)) {
+        nedrakningar.forEach(function (el) { el.classList.add('igang'); });
+        uppdateraNedrakning();
+        setInterval(function () { if (foreSlapp()) uppdateraNedrakning(); }, 1000);
+    }
+
     /* ---------- Nyhetsbandet högst upp (RV-NYHET) ----------
        Snurrar mellan några korta budskap var femte sekund och stannar när
        man håller musen över det eller tabbar in i det. Vilka budskap som
@@ -92,8 +133,8 @@
        lang = dator, kort = mobil, lank = länktexten i fetstil. */
     var BUDSKAP = {
         biljettslapp: { sida: 'biljetter.html', lank: 'Mer info →',
-            lang: 'Biljetter & camping släpps 1 december kl. 12.00. Förra året tog campingen slut, så var snabb!',
-            kort: 'Biljettsläpp 1 december kl. 12.00', kortLank: '→' },
+            lang: 'Biljetter & camping släpps fredag 4 december kl. 12.00. Förra året tog campingen slut, så var snabb!',
+            kort: 'Biljettsläpp 4 dec kl. 12.00', kortLank: '→' },
         biljetterUte: { sida: 'biljetter.html', lank: 'Köp nu →',
             lang: 'Biljetterna är ute! Festivalpass och camping till 1–3 juli 2027 på Boggberget.',
             kort: 'Biljetterna är ute!' },
@@ -128,8 +169,8 @@
     var nyhetLage = null, nyheter = [], aktivNyhet = 0, pausad = false;
 
     function lageNu() {
-        var nu = Date.now();
-        return nu < slapp ? 'fore' : nu < start ? 'ute' : nu < slut ? 'festival' : 'efter';
+        var t = nu();
+        return t < slapp ? 'fore' : t < start ? 'ute' : t < slut ? 'festival' : 'efter';
     }
     function skapaNyhet(b) {
         var a = document.createElement('a');
@@ -185,10 +226,11 @@
 
     /* ---------- Biljettbutiken (RV-BUTIK) ----------
        Kwikk-butikerna på biljetter.html ([data-butik]) laddas när
-       biljetterna är släppta (RV-SLAPP, redan passerat för 2027, så de laddas
-       direkt). Ligger RV-SLAPP i framtiden visas platshållaren
-       (.butik-vantar) tills dess, och står sidan öppen när klockan slår öppnar
-       butiken av sig själv. Texter med data-efter-slapp byts samtidigt. */
+       biljetterna är släppta (RV-SLAPP). Före släppet syns platshållaren
+       (.butik-vantar), och står sidan öppen när klockan slår öppnar butiken
+       av sig själv. Knapparna i Kwikk är öppna redan nu (inget "Visas från"),
+       så det är bara sajten som väntar. Texter med data-efter-slapp byts
+       samtidigt. */
     var KWIKK_KONTO = '10535';   // Vildbyn AB
     var butiker = Array.prototype.slice.call(document.querySelectorAll('[data-butik]'));
     var efterSlapp = Array.prototype.slice.call(document.querySelectorAll('[data-efter-slapp]'));
@@ -236,19 +278,40 @@
         }, 10000);
     }
 
+    var slappt = false;
     function biljetternaSlapps() {
+        if (slappt) return;
+        slappt = true;
+        document.documentElement.classList.remove('fore-slapp');
         efterSlapp.forEach(function (el) { el.textContent = el.getAttribute('data-efter-slapp'); });
         butiker.forEach(oppnaButik);
     }
-
-    if ((butiker.length || efterSlapp.length) && !isNaN(slapp)) {
-        if (Date.now() >= slapp) {
-            biljetternaSlapps();
+    function kollaSlapp() {
+        if (isNaN(slapp)) return;
+        if (foreSlapp()) {
+            document.documentElement.classList.add('fore-slapp');
+            if (nedrakningar.length) uppdateraNedrakning();
         } else {
-            var vantaPaSlapp = setInterval(function () {
-                // Två sekunders marginal mot Kwikks klocka
-                if (Date.now() >= slapp + 2000) { clearInterval(vantaPaSlapp); biljetternaSlapps(); }
-            }, 1000);
+            biljetternaSlapps();
+        }
+    }
+    kollaSlapp();
+    if (!slappt) {
+        var vantaPaSlapp = setInterval(function () {
+            if (!foreSlapp()) { clearInterval(vantaPaSlapp); biljetternaSlapps(); }
+        }, 500);
+        // Serverns klocka: hämta sidan en gång till (förbi cachen) och läs
+        // tiden i svaret. Bara före släppet och bara om felet är stort.
+        if (window.fetch) {
+            var fore = Date.now();
+            fetch(window.location.pathname + '?klocka=' + fore, { method: 'HEAD', cache: 'no-store' })
+                .then(function (svar) {
+                    var server = Date.parse(svar.headers.get('Date'));
+                    if (isNaN(server)) return;
+                    var fel = server - Math.round((fore + Date.now()) / 2);
+                    if (Math.abs(fel) > 30000) { klockfel = fel; kollaSlapp(); }
+                })
+                .catch(function () {});
         }
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-ladda-om]'), function (knapp) {

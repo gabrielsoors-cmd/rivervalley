@@ -4,7 +4,7 @@
    skärmar. Färger, typsnitt och mått står som variabler i :root – använd dem
    i stället för att skriva färgkoder direkt i komponenterna.
 
-   1. Typsnitt            8. (ledig, nedräkningen togs bort 30 nov 2026)
+   1. Typsnitt            8. Nedräkningen till biljettsläppet
    2. Variabler           9. Kort, listor och info
    3. Grund              10. Biljettstubbar
    4. Layout             11. Artistväggen
@@ -632,7 +632,7 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     }
     .hero-innehall {
         grid-template-columns: 1fr auto;
-        grid-template-areas: "logga ." "datum knappar";
+        grid-template-areas: "logga nedrakning" "datum knappar";
         align-items: end;
         justify-items: start;
         text-align: left;
@@ -642,6 +642,8 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     .hero-logga img { width: min(27rem, 34vw, 50svh); }
     .hero-datum { grid-area: datum; font-size: clamp(1rem, 1.6vw, 1.35rem); letter-spacing: 0.18em; }
     .hero .knapprad { grid-area: knappar; justify-content: flex-end; margin-top: 0; }
+    .hero .nedrakning { grid-area: nedrakning; justify-items: end; align-self: end; gap: 0.6rem; }
+    .hero .nedrakning-siffror { width: auto; min-width: 20rem; }
 }
 
 /* Stående mobil och surfplatta: en liggande gruppbild går inte att beskära
@@ -1030,6 +1032,77 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     background: rgba(30, 19, 12, 0.72);
 }
 .fotoband .sidtopp-bild img { object-position: 50% 40%; }
+
+/* ---------- 8. Nedräkningen till biljettsläppet (RV-NEDRAKNING) ----------
+   Syns bara före släppet: <html> har då klassen fore-slapp (RV-SLAPP i
+   _build/partials/head.html). Allt med .bara-fore-slapp visas bara före
+   släppet och allt med .bara-efter-slapp bara efter. Utan JavaScript syns
+   sidan som efter släppet. */
+html:not(.fore-slapp) .bara-fore-slapp { display: none !important; }
+html.fore-slapp .bara-efter-slapp { display: none !important; }
+
+.nedrakning {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    margin: 0;
+}
+.nedrakning-etikett {
+    font-family: var(--western);
+    font-size: clamp(1.1rem, 3.6vw, 1.4rem);
+    color: var(--sand);
+    margin: 0;
+}
+.nedrakning-siffror {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    width: min(22rem, 100%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.nedrakning-siffror li {
+    border: 1px solid var(--linje-sand);
+    background: rgba(30, 19, 12, 0.6);
+    border-radius: var(--radie);
+    padding: 0.55rem 0.25rem 0.5rem;
+    text-align: center;
+}
+.nedrakning-siffror li[hidden] { display: none; }
+.nedrakning-siffror strong {
+    display: block;
+    font-family: var(--rubrik);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+    line-height: 1;
+    color: var(--vit);
+    font-variant-numeric: tabular-nums;
+}
+.nedrakning-siffror span {
+    display: block;
+    font-family: var(--rubrik);
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--hampa);
+    margin-top: 0.3rem;
+}
+.nedrakning-fast {
+    font-family: var(--rubrik);
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sand-dampad);
+    margin: 0;
+}
+.nedrakning:not(.igang) .nedrakning-siffror,
+.nedrakning:not(.igang) .nedrakning-etikett { display: none; }
+.nedrakning--vanster { justify-items: start; }
+.hero .nedrakning { margin-top: 0.4rem; }
 
 /* ---------- 10. Biljettstubbar ---------- */
 .stubbar {

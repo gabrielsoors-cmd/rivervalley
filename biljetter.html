@@ -7,9 +7,14 @@
     <meta name="theme-color" content="#2a1b12">
     <!-- RV-GSC: Google Search Console verifieras med en TXT-post i DNS
          (domänegendomen rivervalley.se), så ingen tagg behövs här. Se README. -->
+    <!-- RV-SLAPP: när biljetterna släpps. Före den tiden får <html> klassen
+         fore-slapp: nedräkningen och "Släpps kl. 12.00" syns, köpknapparna och
+         Kwikk-butiken väntar (se js/main.js). Svensk tid: +01:00 på vintern,
+         +02:00 på sommaren. Ändra här och kör python3 _build/sync.py. -->
+    <script>window.RV_SLAPP = '2026-12-04T12:00:00+01:00'; if (Date.now() < Date.parse(window.RV_SLAPP)) document.documentElement.className += ' fore-slapp';</script>
     <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/oswald-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=20261203c">
+    <link rel="stylesheet" href="css/style.css?v=20261203d">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -81,7 +86,17 @@
             <div class="matt">
                 <p class="overrubrik">Köp &amp; boka</p>
                 <h1 id="sidrubrik">Biljetter &amp; camping</h1>
-                <p class="ingress">Festivalpass och campingplatser till River Valley 2027 är ute nu. Förra året tog campingen slut, så vänta inte för länge!</p>
+                <p class="ingress"><span class="bara-efter-slapp">Festivalpass och campingplatser till River Valley 2027 är ute nu. Förra året tog campingen slut, så vänta inte för länge!</span><span class="bara-fore-slapp">Alla festivalpass och campingplatser till River Valley 2027 släpps samtidigt, fredag 4 december kl. 12.00. Förra året tog campingen slut, så var snabb!</span></p>
+                <div class="nedrakning nedrakning--vanster mt-2 bara-fore-slapp" data-nedrakning>
+                    <p class="nedrakning-etikett">Biljetterna släpps om</p>
+                    <ul class="nedrakning-siffror" role="timer" aria-label="Tid kvar till biljettsläppet">
+                        <li><strong data-enhet="dagar">–</strong><span>dagar</span></li>
+                        <li><strong data-enhet="timmar">–</strong><span>tim</span></li>
+                        <li><strong data-enhet="minuter">–</strong><span>min</span></li>
+                        <li><strong data-enhet="sekunder">–</strong><span>sek</span></li>
+                    </ul>
+                    <p class="nedrakning-fast">Fredag 4 december kl. 12.00</p>
+                </div>
                 <ul class="innehall-lankar mt-2">
                     <li><a href="#festivalpass">Festivalpass</a></li>
                     <li><a href="#camping">Camping</a></li>
@@ -110,7 +125,7 @@
                         <p class="western">[för riktiga cowboys &amp; cowgirls]</p>
                         <div class="stubb-fot"><span>Tors–lör</span><strong>1 000 kr</strong></div>
                         <div class="stubb-knappar">
-                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-pass-3d">Köp 3-dagarspass</a>
+                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-pass-3d"><span class="bara-efter-slapp">Köp 3-dagarspass</span><span class="bara-fore-slapp">Släpps fredag kl. 12.00</span></a>
                         </div>
                     </article>
                     <article class="stubb stubb--kop">
@@ -119,7 +134,7 @@
                         <p class="western">[smygstart]</p>
                         <div class="stubb-fot"><span>Tider kommer</span><strong>250 kr</strong></div>
                         <div class="stubb-knappar">
-                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-tors">Köp torsdag</a>
+                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-tors"><span class="bara-efter-slapp">Köp torsdag</span><span class="bara-fore-slapp">Släpps fredag kl. 12.00</span></a>
                         </div>
                     </article>
                     <article class="stubb stubb--kop">
@@ -128,7 +143,7 @@
                         <p class="western">[nu river vi igång]</p>
                         <div class="stubb-fot"><span>Tider kommer</span><strong>495 kr</strong></div>
                         <div class="stubb-knappar">
-                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-fre">Köp fredag</a>
+                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-fre"><span class="bara-efter-slapp">Köp fredag</span><span class="bara-fore-slapp">Släpps fredag kl. 12.00</span></a>
                         </div>
                     </article>
                     <article class="stubb stubb--kop">
@@ -137,7 +152,7 @@
                         <p class="western">[nu blir det draaaag!]</p>
                         <div class="stubb-fot"><span>Tider kommer</span><strong>495 kr</strong></div>
                         <div class="stubb-knappar">
-                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-lor">Köp lördag</a>
+                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-lor"><span class="bara-efter-slapp">Köp lördag</span><span class="bara-fore-slapp">Släpps fredag kl. 12.00</span></a>
                         </div>
                     </article>
                 </div>
@@ -153,11 +168,11 @@
                        Festivalpass:  rivervalley-2027          (här)
                        Camping:       rivervalley-2027-camping  (under #camping)
 
-                     Butikerna laddas av js/main.js (RV-BUTIK). Biljetterna
-                     släpptes kvällen 30 november, så de laddas direkt. Vill ni
-                     låsa ett släpp nästa år: lägg tillbaka en platshållare
-                     (class="butik-vantar") här, sätt RV-SLAPP i js/main.js och
-                     "Visas från" på knapparna i Kwikk.
+                     Butikerna laddas av js/main.js (RV-BUTIK) när biljetterna
+                     släpps (RV-SLAPP i _build/partials/head.html). Innan dess
+                     syns platshållaren (.butik-vantar) och nedräkningen, och
+                     står sidan öppen när klockan slår öppnar butiken av sig
+                     själv. Knapparna i Kwikk är öppna hela tiden.
 
                      NÄSTA ÅR: skapa nya mini-webbshoppar i Kwikk (t.ex.
                      rivervalley-2028), byt namnen i data-butik och i länkarna i
@@ -165,6 +180,11 @@
                      ================================================================== -->
                 <h3 class="butik-rubrik" id="biljettbutik">Alla festivalpass</h3>
                 <div class="butik" data-butik="rivervalley-2027">
+                    <div class="platshallare butik-vantar bara-fore-slapp">
+                        <p class="overrubrik">Fredag 4 december kl. 12.00</p>
+                        <h3>Här öppnar biljettbutiken</h3>
+                        <p>Du köper festivalpass direkt här på sidan. Har du sidan öppen när klockan slår tolv dyker biljetterna upp av sig själva.</p>
+                    </div>
                     <div class="butik-hylla" hidden></div>
                     <div class="platshallare butik-tom" hidden>
                         <h3>Butiken öppnar strax</h3>
@@ -198,8 +218,8 @@
                             <p class="western">[för husvagn, husbil eller tält]</p>
                             <div class="stubb-fot"><span>50 platser</span><strong>Från 1 000 kr</strong></div>
                             <div class="stubb-knappar stubb-knappar--tva">
-                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-el-2">2 dygn · 1 000 kr</a>
-                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-el-3">3 dygn · 1 450 kr</a>
+                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-el-2"><span class="bara-efter-slapp">2 dygn · 1 000 kr</span><span class="bara-fore-slapp">2 dygn · släpps 12.00</span></a>
+                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-el-3"><span class="bara-efter-slapp">3 dygn · 1 450 kr</span><span class="bara-fore-slapp">3 dygn · släpps 12.00</span></a>
                             </div>
                         </article>
                         <article class="stubb stubb--kompakt stubb--kop">
@@ -208,8 +228,8 @@
                             <p class="western">[för husvagn, husbil eller tält]</p>
                             <div class="stubb-fot"><span>Gott om plats</span><strong>Från 900 kr</strong></div>
                             <div class="stubb-knappar stubb-knappar--tva">
-                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-utanel-2">2 dygn · 900 kr</a>
-                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-utanel-3">3 dygn · 1 250 kr</a>
+                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-utanel-2"><span class="bara-efter-slapp">2 dygn · 900 kr</span><span class="bara-fore-slapp">2 dygn · släpps 12.00</span></a>
+                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-utanel-3"><span class="bara-efter-slapp">3 dygn · 1 250 kr</span><span class="bara-fore-slapp">3 dygn · släpps 12.00</span></a>
                             </div>
                         </article>
                     </div>
@@ -223,6 +243,11 @@
                      ================================================================== -->
                 <h3 class="butik-rubrik" id="campingbutik">Alla campingplatser</h3>
                 <div class="butik" data-butik="rivervalley-2027-camping">
+                    <div class="platshallare butik-vantar bara-fore-slapp">
+                        <p class="overrubrik">Fredag 4 december kl. 12.00</p>
+                        <h3>Här bokar du campingplats</h3>
+                        <p>Välj plats med eller utan el, för två eller tre dygn. Platserna dyker upp av sig själva när klockan slår tolv.</p>
+                    </div>
                     <div class="butik-hylla" hidden></div>
                     <div class="platshallare butik-tom" hidden>
                         <h3>Campingen öppnar strax</h3>
@@ -332,7 +357,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261203c" defer></script>
+    <script src="js/main.js?v=20261203d" defer></script>
     <!-- RV:SIDFOT SLUT -->
 </body>
 </html>
