@@ -92,7 +92,7 @@
         biljetterUte: { sida: 'biljetter.html', lank: 'Köp nu →',
             lang: 'Biljetterna är ute! Festivalpass och camping till 1–3 juli 2027 på Boggberget.',
             kort: 'Biljetterna är ute!' },
-        draaag: { sida: 'program.html', lank: 'Programmet →',
+        draaag: { sida: 'biljetter.html', lank: 'Biljetter →',
             lang: 'Nu blir det draaaaag! Tre dagar country på Boggberget, 1–3 juli 2027.',
             kort: 'Nu blir det draaaaag!', kortLank: '→' },
         howdy: { sida: 'praktisk-info.html', lank: 'Hitta hit →',
