@@ -15,12 +15,12 @@
     -->
     <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/oswald-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=20261203">
+    <link rel="stylesheet" href="css/style.css?v=20261203c">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <!-- RV:GEMENSAM-HEAD SLUT -->
-    <title>Biljetter &amp; camping | River Valley Countryfestival 2027, Älvdalen</title>
+    <title>Biljetter &amp; camping 2027 | River Valley Countryfestival</title>
     <meta name="description" content="Festivalpass och campingplatser till River Valley Countryfestival 1–3 juli 2027 på Boggberget i Älvdalen. Ute nu! Barn under 12 år går in gratis.">
     <link rel="canonical" href="https://www.rivervalley.se/biljetter.html">
     <meta property="og:type" content="website">
@@ -32,9 +32,10 @@
     <meta property="og:image" content="https://www.rivervalley.se/images/og-river-valley-2027.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Fyra glada väninnor i cowboyhattar på Boggberget, med texten River Valley Countryfestival, 1–3 juli 2027, Boggberget, Evertsberg, Älvdalen">
     <meta name="twitter:card" content="summary_large_image">
     <!-- RV-BILJETTER: stilar för Kwikk-butikerna längre ner på sidan -->
-    <link rel="stylesheet" href="css/kwikk.css?v=20261203">
+    <link rel="stylesheet" href="css/kwikk.css?v=20261203c">
 </head>
 <body>
     <!-- RV:SIDHUVUD START -->
@@ -103,33 +104,50 @@
                     <p class="ingress">Köp gärna i förköp, så är din plats säkrad och vi kan planera bättre. Barn under 12 år går in gratis i målsmans sällskap.</p>
                 </div>
 
+                <!-- RV-STUBBAR: biljettstubbarna är köpknappar. data-kop = artikelnumret
+                     i Kwikk. Klick lägger biljetten i varukorgen och öppnar kassan
+                     (js/main.js, RV-KOP). Utan JavaScript, eller innan butiken har
+                     laddats, hoppar länken ner till butiken. Byt artikelnummer här
+                     när nästa års knappar finns (rv28-…). -->
                 <div class="stubbar">
-                    <article class="stubb">
+                    <article class="stubb stubb--kop">
                         <p class="stubb-typ">Helgpass</p>
                         <h3>3-dagarspass</h3>
                         <p class="western">[för riktiga cowboys &amp; cowgirls]</p>
                         <div class="stubb-fot"><span>Tors–lör</span><strong>1 000 kr</strong></div>
+                        <div class="stubb-knappar">
+                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-pass-3d">Köp 3-dagarspass</a>
+                        </div>
                     </article>
-                    <article class="stubb">
+                    <article class="stubb stubb--kop">
                         <p class="stubb-typ">Dagpass</p>
                         <h3>Torsdag 1 juli</h3>
                         <p class="western">[smygstart]</p>
                         <div class="stubb-fot"><span>Tider kommer</span><strong>250 kr</strong></div>
+                        <div class="stubb-knappar">
+                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-tors">Köp torsdag</a>
+                        </div>
                     </article>
-                    <article class="stubb">
+                    <article class="stubb stubb--kop">
                         <p class="stubb-typ">Dagpass</p>
                         <h3>Fredag 2 juli</h3>
                         <p class="western">[nu river vi igång]</p>
                         <div class="stubb-fot"><span>Tider kommer</span><strong>495 kr</strong></div>
+                        <div class="stubb-knappar">
+                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-fre">Köp fredag</a>
+                        </div>
                     </article>
-                    <article class="stubb">
+                    <article class="stubb stubb--kop">
                         <p class="stubb-typ">Dagpass</p>
                         <h3>Lördag 3 juli</h3>
                         <p class="western">[nu blir det draaaag!]</p>
                         <div class="stubb-fot"><span>Tider kommer</span><strong>495 kr</strong></div>
+                        <div class="stubb-knappar">
+                            <a class="stubb-knapp" href="#biljettbutik" data-kop="rv27-dag-lor">Köp lördag</a>
+                        </div>
                     </article>
                 </div>
-                <p class="mt-2 dampad">Fyllt 65? Då finns 3-dagarspass (695 kr), fredag och lördag (295 kr per dag) till rabatterat pris. Fyllt 80? Då går du in gratis.</p>
+                <p class="mt-2 stubb-rabatt">Fyllt 65? Då finns <a href="#biljettbutik" data-kop="rv27-pass-3d-65">3-dagarspass för 695 kr</a> och dagpass för <a href="#biljettbutik" data-kop="rv27-dag-fre-65">fredag</a> eller <a href="#biljettbutik" data-kop="rv27-dag-lor-65">lördag</a> för 295 kr. Fyllt 80? Då går du in gratis.</p>
 
                 <!-- ==================================================================
                      RV-BILJETTER START  ·  Biljettbutiken (Kwikk)
@@ -151,6 +169,7 @@
                      rivervalley-2028), byt namnen i data-butik och i länkarna i
                      <noscript>, och ändra RV-SLAPP i js/main.js.
                      ================================================================== -->
+                <h3 class="butik-rubrik" id="biljettbutik">Alla festivalpass</h3>
                 <div class="butik" data-butik="rivervalley-2027">
                     <div class="butik-hylla" hidden></div>
                     <div class="platshallare butik-tom" hidden>
@@ -179,17 +198,25 @@
                         <p><strong>Förra året tog platserna slut, så vänta inte för länge!</strong></p>
                     </div>
                     <div class="stubbar stubbar--en">
-                        <article class="stubb stubb--kompakt">
+                        <article class="stubb stubb--kompakt stubb--kop">
                             <p class="stubb-typ">Ställplats med el</p>
                             <h3>2 eller 3 dygn</h3>
                             <p class="western">[för husvagn, husbil eller tält]</p>
                             <div class="stubb-fot"><span>50 platser</span><strong>Från 1 000 kr</strong></div>
+                            <div class="stubb-knappar stubb-knappar--tva">
+                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-el-2">2 dygn · 1 000 kr</a>
+                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-el-3">3 dygn · 1 450 kr</a>
+                            </div>
                         </article>
-                        <article class="stubb stubb--kompakt">
+                        <article class="stubb stubb--kompakt stubb--kop">
                             <p class="stubb-typ">Ställplats utan el</p>
                             <h3>2 eller 3 dygn</h3>
                             <p class="western">[för husvagn, husbil eller tält]</p>
                             <div class="stubb-fot"><span>Gott om plats</span><strong>Från 900 kr</strong></div>
+                            <div class="stubb-knappar stubb-knappar--tva">
+                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-utanel-2">2 dygn · 900 kr</a>
+                                <a class="stubb-knapp" href="#campingbutik" data-kop="rv27-camp-utanel-3">3 dygn · 1 250 kr</a>
+                            </div>
                         </article>
                     </div>
                 </div>
@@ -200,6 +227,7 @@
                      biljettbutiken ovan (se RV-BILJETTER). Platserna med el har
                      25 platser per knapp (2 och 3 dygn) i Kwikk, 50 totalt.
                      ================================================================== -->
+                <h3 class="butik-rubrik" id="campingbutik">Alla campingplatser</h3>
                 <div class="butik" data-butik="rivervalley-2027-camping">
                     <div class="butik-hylla" hidden></div>
                     <div class="platshallare butik-tom" hidden>
@@ -244,10 +272,11 @@
                     <li>18-årsgräns och leg i barerna.</li>
                     <li>Alla över 65 år har rabatt.</li>
                     <li>Alla över 80 år går in gratis.</li>
-                    <li>Vi gör inga återköp på biljetter eller camping, men du får sälja dem vidare.</li>
+                    <li>Det finns ingen ångerrätt på biljetter till evenemang, och vi gör inga återköp. Du får däremot sälja eller ge bort din biljett eller campingplats.</li>
                     <li>Säljer du din campingplats? Mejla den nya ägarens uppgifter till <a href="mailto:howdy@rivervalley.se?subject=Ny%20%C3%A4gare%20till%20campingplats">howdy@rivervalley.se</a>.</li>
+                    <li>Ställer vi in festivalen får du tillbaka det du har betalat.</li>
                 </ul>
-                <p class="mt-2">Frågor om biljetter? Mejla <a href="mailto:howdy@rivervalley.se?subject=Fr%C3%A5ga%20om%20biljetter%202027">howdy@rivervalley.se</a> eller läs mer under <a href="praktisk-info.html">Praktisk info</a>.</p>
+                <p class="mt-2">När du köper gäller våra <a href="kopvillkor.html">köpvillkor</a>. Frågor om biljetter? Mejla <a href="mailto:howdy@rivervalley.se?subject=Fr%C3%A5ga%20om%20biljetter%202027">howdy@rivervalley.se</a> eller läs mer under <a href="praktisk-info.html">Praktisk info</a>.</p>
             </div>
         </section>
 
@@ -295,13 +324,21 @@
                 </div>
             </div>
             <div class="sidfot-botten">
-                <p>River Valley Countryfestival arrangeras av Vildbyn i Älvdalen, som också står bakom <a href="https://backwoodsfestival.se/" rel="noopener">Backwoods Festival</a>.</p>
-                <p>&copy; 2026 River Valley Countryfestival. Foto: Tobbe Nilsson. Sajten sätter inga egna cookies – bara biljettbutiken (Kwikk) gör det, för att köpet ska fungera.</p>
+                <div>
+                    <p>River Valley Countryfestival arrangeras av Vildbyn AB (org.nr 559355-0196) i Älvdalen, som också står bakom <a href="https://backwoodsfestival.se/" rel="noopener">Backwoods Festival</a>.</p>
+                    <p>&copy; 2026 River Valley Countryfestival. Foto: Tobbe Nilsson. Ingen spårning, inga reklamcookies.</p>
+                </div>
+                <!-- RV-POLICY: länkar till köpvillkor, integritetspolicy och cookies -->
+                <ul class="sidfot-policy" aria-label="Villkor och integritet">
+                    <li><a href="kopvillkor.html">Köpvillkor</a></li>
+                    <li><a href="integritetspolicy.html">Integritetspolicy</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                </ul>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261203b" defer></script>
+    <script src="js/main.js?v=20261203c" defer></script>
     <!-- RV:SIDFOT SLUT -->
 </body>
 </html>
