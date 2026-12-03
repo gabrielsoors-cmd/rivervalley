@@ -245,8 +245,7 @@ html body { font-family: var(--text) !important; }
     color: var(--kol) !important;
 }
 #comet__modal-wrap .head .step-spacer {
-    border-color: var(--linje-sand) !important;
-    background-color: var(--linje-sand) !important;
+    border-bottom-color: var(--sand-dampad) !important;
 }
 
 /* Innehållet: varmt papper i stället för kritvitt */
