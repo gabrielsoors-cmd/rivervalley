@@ -644,6 +644,45 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     .hero .knapprad { grid-area: knappar; justify-content: flex-end; margin-top: 0; }
 }
 
+/* Stående mobil och surfplatta: en liggande gruppbild går inte att beskära
+   till en hel stående skärm utan att halva gänget försvinner. Här visas
+   bilden i sitt eget format (3:2, alla fyra syns), tonar ut i brunt, och
+   loggan och datumet ligger på den bruna ytan under. Heron blir lägre, så
+   "Biljetterna är ute!" syns direkt under. */
+@media (max-width: 899px) and (orientation: portrait) {
+    .hero {
+        min-height: 0;
+        display: block;
+        padding: 0 0 2.25rem;
+        overflow: visible;
+        background: var(--kol);
+    }
+    .hero::after { display: none; }
+    .hero-bild {
+        position: relative;
+        inset: auto;
+        z-index: 0;
+        aspect-ratio: 3 / 2;
+    }
+    .hero-bild img { object-position: 50% 40%; }
+    .hero-bild::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(42, 27, 18, 0) 0%, rgba(42, 27, 18, 0) 55%, rgba(42, 27, 18, 0.75) 85%, var(--kol) 100%);
+    }
+    .hero-innehall {
+        position: relative;
+        z-index: 1;
+        margin-top: -2.75rem;
+    }
+    .hero-logga img { width: min(17rem, 70vw); }
+}
+@media (min-width: 640px) and (max-width: 899px) and (orientation: portrait) {
+    .hero-innehall { margin-top: -4.5rem; }
+    .hero-logga img { width: min(24rem, 60vw); }
+}
+
 /* Topp på undersidor */
 .sidtopp {
     position: relative;
@@ -652,9 +691,63 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
     overflow: hidden;
 }
 .sidtopp h1 { margin-bottom: 0.5rem; }
-.sidtopp .ingress { color: #e2e2e2; }
+.sidtopp .ingress { color: var(--sand); }
 @media (min-width: 900px) {
     .sidtopp { padding: 10rem 0 4rem; }
+}
+
+/* Lägre topp för textsidor (köpvillkor, integritetspolicy, cookies) */
+.sidtopp--lag { padding: 5rem 0 2.5rem; }
+@media (min-width: 900px) { .sidtopp--lag { padding: 7rem 0 3rem; } }
+
+/* Policysidorna: lång text på ljus botten */
+.juridik { max-width: 46rem; }
+.juridik h2 {
+    font-size: clamp(1.45rem, 3.8vw, 1.9rem);
+    margin: 2.75rem 0 0.75rem;
+}
+.juridik p,
+.juridik li { color: var(--kol); }
+.juridik li { margin-bottom: 0.4rem; }
+.juridik a { color: var(--kol); font-weight: 600; }
+.juridik-datum {
+    font-family: var(--rubrik);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black) !important;
+}
+.juridik-kort {
+    background: var(--vit);
+    border-left: 4px solid var(--hampa);
+    border-radius: var(--radie);
+    padding: 1.5rem 1.5rem 0.75rem;
+    margin: 1.5rem 0 1rem;
+}
+.juridik-kort h2 { margin-top: 0; font-size: 1.35rem; }
+.tabell-rull { overflow-x: auto; margin: 0 0 1rem; }
+.juridik table {
+    width: 100%;
+    min-width: 38rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: var(--vit);
+}
+.juridik th,
+.juridik td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--linje-mork);
+    color: var(--kol);
+}
+.juridik th {
+    background: var(--papper-2);
+    font-family: var(--rubrik);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 /* Stor biljettknapp under toppen på undersidorna (RV-BILJETTKNAPP).
@@ -993,6 +1086,85 @@ hr { border: 0; border-top: 1px solid var(--linje); margin: 2.5rem 0; }
 .stubb-fot span { font-size: 0.85rem; color: var(--black); }
 .stubb-fot strong { font-size: 1rem; }
 
+/* Stubbar som går att köpa (biljetter.html, RV-STUBBAR): priset sitter på
+   biljetten och köpknappen på den avrivbara delen under den streckade
+   linjen. Halvcirklarna flyttas ner till linjen (5.4rem från botten =
+   knappens höjd + luften runt). En stubbe med en knapp är klickbar i sin
+   helhet. */
+.stubb--kop {
+    --hal-y: calc(100% - 5.4rem);
+    -webkit-mask:
+        radial-gradient(circle var(--hal) at 0 var(--hal-y), transparent 98%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle var(--hal) at 100% var(--hal-y), transparent 98%, #000) right / 51% 100% no-repeat;
+            mask:
+        radial-gradient(circle var(--hal) at 0 var(--hal-y), transparent 98%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle var(--hal) at 100% var(--hal-y), transparent 98%, #000) right / 51% 100% no-repeat;
+    min-height: 0;
+    padding-bottom: 1.25rem;
+    transition: transform 0.2s ease;
+}
+@media (min-width: 700px) { .stubb--kop:not(.stubb--kompakt) { min-height: 17rem; } }
+.stubb--kop .stubb-fot {
+    border-top: 0;
+    padding-top: 1.25rem;
+    align-items: center;
+}
+.stubb--kop .stubb-fot strong { font-size: 1.35rem; letter-spacing: 0.04em; }
+.stubb-knappar {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--linje-mork);
+}
+.stubb-knappar--tva { grid-template-columns: 1fr 1fr; }
+.stubb-knapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.1rem;
+    padding: 0 0.6rem;
+    border: 2px solid var(--kol);
+    border-radius: var(--radie);
+    background: var(--kol);
+    color: var(--sand);
+    font-family: var(--rubrik);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.stubb-knappar--tva .stubb-knapp { font-size: clamp(0.78rem, 3.4vw, 0.95rem); letter-spacing: 0.04em; }
+.stubb-knapp:hover,
+.stubb-knapp:focus-visible { background: transparent; color: var(--kol); }
+.stubb--kop:not(.stubb--kompakt) .stubb-knapp::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+.stubb--kop:not(.stubb--kompakt):hover { transform: translateY(-3px); }
+.stubb--kop:not(.stubb--kompakt):hover .stubb-knapp { background: transparent; color: var(--kol); }
+.stubb-knapp[aria-busy="true"] { opacity: 0.6; pointer-events: none; }
+
+.stubb-rabatt { color: var(--sand); }
+.stubb-rabatt a { color: var(--vit); font-weight: 700; text-underline-offset: 0.2em; }
+
+/* "Alla festivalpass" över Kwikk-butiken */
+.butik-rubrik {
+    margin: 3rem 0 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    scroll-margin-top: 6rem;
+}
+.butik-rubrik + .butik { margin-top: 1rem; }
+/* Kwikk-kortet som en stubbe pekade på blinkar till när man hoppar dit */
+@keyframes rv-blink { 0%, 100% { outline-color: transparent; } 30%, 70% { outline-color: var(--hampa); } }
+.kop-markerad { outline: 3px solid transparent; outline-offset: 4px; animation: rv-blink 1.6s ease 2; }
+
 .villkor {
     display: grid;
     gap: 0.5rem 2rem;
@@ -1246,7 +1418,14 @@ html.ljuslada-oppen { overflow: hidden; }
     font-size: 0.88rem;
     color: var(--rok);
 }
-.sidfot-botten p { margin: 0; }
+.sidfot-botten p { margin: 0 0 0.35rem; }
+.sidfot ul.sidfot-policy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    align-content: start;
+}
+.sidfot-policy a { color: var(--sand); text-decoration: underline; text-underline-offset: 0.2em; }
 @media (min-width: 900px) {
     .sidfot-botten { grid-template-columns: 1fr auto; }
 }
@@ -1498,3 +1677,6 @@ html.ljuslada-oppen { overflow: hidden; }
 /* E-postadresser ska inte skrivas med versaler */
 .faktarad dd a[href^="mailto"] { text-transform: none; font-size: 1.15rem; overflow-wrap: anywhere; }
 .overrubrik--western { align-items: baseline; }
+
+.karta-not { margin: 0.5rem 0 0; font-size: 0.85rem; }
+.karta-not a { color: var(--rok); }

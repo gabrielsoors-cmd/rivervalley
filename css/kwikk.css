@@ -200,3 +200,154 @@ html body { font-family: var(--text) !important; }
     margin-top: 1rem;
     text-align: center;
 }
+
+/* ==========================================================================
+   KASSAN OCH VARUKORGEN I VILDBYNS BRUNA
+   Kwikk öppnar kassan (#comet__modal-wrap) och varukorgsknappen
+   (#kwikk__cart-btn) direkt i vår sida, inte i en egen ram, så de går att
+   klä i sajtens färger och typsnitt här. Kortfältet i steg 3 kommer från
+   Stripe i en egen ram och kan inte ändras härifrån. Kwikk har egna
+   stilar, därför id-väljare och !important.
+   ========================================================================== */
+#comet__modal-wrap,
+#comet__modal-wrap *:not(svg):not(path) {
+    font-family: var(--text) !important;
+}
+#comet__modal-wrap .comet__modal-content {
+    width: min(23rem, 92vw) !important;
+    max-width: none !important;
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Stegen överst: mörkbrunt med sand och hampa */
+#comet__modal-wrap .head {
+    background: var(--kol) !important;
+    border-bottom: 3px solid var(--hampa) !important;
+}
+#comet__modal-wrap .head .step-desc,
+#comet__modal-wrap .head .step-desc span {
+    color: var(--sand) !important;
+    font-family: var(--rubrik) !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    font-size: 0.7rem !important;
+}
+#comet__modal-wrap .head .step-symbol {
+    border-color: var(--sand) !important;
+    color: var(--sand) !important;
+    font-family: var(--rubrik) !important;
+    font-weight: 700 !important;
+}
+#comet__modal-wrap .head .step--active .step-symbol,
+#comet__modal-wrap .head .step--complete .step-symbol {
+    background: var(--hampa) !important;
+    border-color: var(--hampa) !important;
+    color: var(--kol) !important;
+}
+#comet__modal-wrap .head .step-spacer {
+    border-bottom-color: var(--sand-dampad) !important;
+}
+
+/* Innehållet: varmt papper i stället för kritvitt */
+#comet__modal-wrap .body,
+#comet__modal-wrap .foot,
+#comet__modal-wrap .subfoot__wrap {
+    background: var(--papper) !important;
+}
+#comet__modal-wrap p.heading {
+    color: var(--kol) !important;
+    font-family: var(--rubrik) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.05 !important;
+}
+#comet__modal-wrap .superheading {
+    color: var(--kol) !important;
+    font-family: var(--rubrik) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+}
+#comet__modal-wrap .superheading--underline,
+#comet__modal-wrap .summary__total {
+    border-color: var(--linje-mork) !important;
+}
+#comet__modal-wrap .body p,
+#comet__modal-wrap .body span:not(.discrete),
+#comet__modal-wrap [class^="summary__"] {
+    color: var(--kol) !important;
+}
+#comet__modal-wrap .discrete { color: var(--black) !important; }
+#comet__modal-wrap label { color: var(--black) !important; }
+#comet__modal-wrap input,
+#comet__modal-wrap textarea,
+#comet__modal-wrap select {
+    background: var(--vit) !important;
+    color: var(--kol) !important;
+    border-color: var(--linje-mork) !important;
+    border-bottom-color: var(--kol) !important;
+}
+#comet__modal-wrap input:focus,
+#comet__modal-wrap textarea:focus,
+#comet__modal-wrap select:focus {
+    outline: 2px solid var(--hampa) !important;
+    outline-offset: 1px !important;
+    border-bottom-color: var(--hampa) !important;
+}
+
+/* Knapparna: samma som sajtens */
+#comet__modal-wrap .btn {
+    border-radius: var(--radie) !important;
+    font-family: var(--rubrik) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
+}
+#comet__modal-wrap .btn--primary {
+    background: var(--kol) !important;
+    border: 2px solid var(--kol) !important;
+    color: var(--sand) !important;
+}
+#comet__modal-wrap .btn--primary:hover,
+#comet__modal-wrap .btn--primary:focus-visible {
+    background: var(--lader-2) !important;
+    border-color: var(--lader-2) !important;
+}
+#comet__modal-wrap .btn--primary.btn--disabled {
+    background: var(--papper-2) !important;
+    border-color: var(--papper-2) !important;
+    color: var(--black) !important;
+}
+#comet__modal-wrap .btn--red {
+    background: transparent !important;
+    border: 2px solid var(--kol) !important;
+    color: var(--kol) !important;
+}
+#comet__modal-wrap .btn--red:hover,
+#comet__modal-wrap .btn--red:focus-visible {
+    background: var(--kol) !important;
+    color: var(--sand) !important;
+}
+#comet__modal-wrap .btn--red svg,
+#comet__modal-wrap .btn--red svg path { fill: currentColor !important; stroke: currentColor !important; }
+#comet__modal-wrap a { color: var(--kol) !important; }
+#comet__modal-wrap .subfoot__help-btn {
+    color: var(--kol) !important;
+    border-color: var(--kol) !important;
+}
+
+/* Varukorgsknappen nere i hörnet */
+#kwikk__cart-btn svg {
+    background: var(--kol) !important;
+    border: 2px solid var(--hampa) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45) !important;
+}
+#kwikk__cart-btn svg path { fill: var(--sand) !important; }
+#kwikk__cart-btn .kwikk__cart-number {
+    background: var(--hampa) !important;
+    color: var(--kol) !important;
+    font-family: var(--rubrik) !important;
+    font-weight: 700 !important;
+}

@@ -61,18 +61,23 @@
     }
 
     /* ---------- Heron: en skärmhöjd ----------
-       Mäter höjden på nyhetsbandet + sidhuvudet och sätter --hero-topp, så att
-       heron blir exakt resten av skärmen och knapparna syns utan skroll. */
+       Mäter var heron börjar (under nyhetsbandet och sidhuvudet) och sätter
+       --hero-topp, så att heron blir exakt resten av skärmen. Mäts från
+       heron själv och bara när bredden ändras: i mobilen ändras höjden hela
+       tiden när adressfältet visas och döljs, och sidhuvudet sitter fast när
+       man skrollar, så en ny mätning mitt i skrollen fick bilden att hoppa.
+       (I stående mobil har heron ingen fast höjd, se style.css.) */
     var hero = document.querySelector('.hero');
-    var sidhuvudet = document.querySelector('.sidhuvud');
+    var heroBredd = 0;
     function matHero() {
-        if (!hero || !sidhuvudet) return;
-        var topp = sidhuvudet.getBoundingClientRect().bottom + window.pageYOffset;
+        if (!hero || window.innerWidth === heroBredd) return;
+        heroBredd = window.innerWidth;
+        var topp = hero.getBoundingClientRect().top + window.pageYOffset;
         hero.style.setProperty('--hero-topp', Math.round(topp) + 'px');
     }
     matHero();
     window.addEventListener('resize', matHero);
-    window.addEventListener('load', matHero);
+    window.addEventListener('load', function () { heroBredd = 0; matHero(); });
 
     /* ---------- 2. Tider ---------- */
     var slapp = Date.parse(BILJETTSLAPP);
@@ -248,6 +253,61 @@
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-ladda-om]'), function (knapp) {
         knapp.addEventListener('click', function () { window.location.reload(); });
+    });
+
+    /* ---------- Köp direkt från stubbarna (RV-KOP) ----------
+       Länkar med data-kop="artikelnummer" (biljettstubbarna, campingstubbarna
+       och 65+-raden på biljetter.html) lägger biljetten i Kwikks varukorg och
+       öppnar kassan direkt, så att den som klickar på en biljett kommer rakt
+       in i köpet. Har Kwikk-butiken inte laddats än följer länken med ner
+       till butiken (#biljettbutik / #campingbutik) och kortet blinkar till. */
+    function kwikkKnapp(artnr) {
+        var k = document.querySelector('kwikk[data-artnr="' + artnr + '"]');
+        return k ? (k.querySelector('.comet__btn') || null) : null;
+    }
+    function antalIVarukorgen() {
+        var n = document.querySelector('.kwikk__cart-number');
+        return n ? (parseInt(n.textContent, 10) || 0) : 0;
+    }
+    function markeraKort(artnr) {
+        var k = document.querySelector('kwikk[data-artnr="' + artnr + '"]');
+        var kort = k && k.closest('.product-container');
+        if (!kort) return;
+        kort.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        kort.classList.remove('kop-markerad');
+        void kort.offsetWidth;
+        kort.classList.add('kop-markerad');
+        setTimeout(function () { kort.classList.remove('kop-markerad'); }, 3500);
+    }
+    function oppnaKassan(fore, lank, artnr) {
+        var forsok = 0;
+        var vanta = setInterval(function () {
+            forsok++;
+            var korg = document.getElementById('kwikk__cart-btn');
+            var klar = korg && antalIVarukorgen() > fore;
+            if (klar || forsok > 40) {   // högst 4 sekunder
+                clearInterval(vanta);
+                lank.removeAttribute('aria-busy');
+                if (korg) korg.click(); else markeraKort(artnr);
+            }
+        }, 100);
+    }
+    document.addEventListener('click', function (e) {
+        var lank = e.target && e.target.closest ? e.target.closest('[data-kop]') : null;
+        if (!lank) return;
+        var artnr = lank.getAttribute('data-kop');
+        var knapp = kwikkKnapp(artnr);
+        if (!knapp) {
+            // Butiken laddas fortfarande: låt länken hoppa ner till den.
+            setTimeout(function () { markeraKort(artnr); }, 1500);
+            return;
+        }
+        e.preventDefault();
+        if (lank.getAttribute('aria-busy')) return;
+        lank.setAttribute('aria-busy', 'true');
+        var fore = antalIVarukorgen();
+        knapp.click();
+        oppnaKassan(fore, lank, artnr);
     });
 
     /* ---------- 3. Förstora bilder ----------
