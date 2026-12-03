@@ -180,9 +180,12 @@ Skriptet bygger albumen och bildlistan i `sitemap.xml`. Alla länkar med
 - Alla festivalbilder är tagna av Tobbe Nilsson och ägs av festivalen.
   Krediteras en gång, i sidfoten.
 - Delningsbilden för Facebook m.fl. är `images/og-river-valley-2027.jpg`
-  (1200 × 630): traktorbilden från 2026 med loggan och datumet i ett band
-  längst ner. Byter ni hero-bild, gör en ny delningsbild i samma stil.
-- Heron på datorn har loggan, datumet och knapparna i ett band längst ner
+  (1200 × 630): de fyra väninnorna i hatt från 2026 med loggan och datumet
+  i ett brunt band längst ner. Byter ni hero-bild, gör en ny delningsbild i
+  samma stil.
+- Heron är bilden med loggan och datumet längst ner, utan knappar. Första
+  puffen under heron är biljetterna (Hannahs önskemål, december 2026).
+- Heron på datorn har loggan och datumet i ett band längst ner
   så att bilden syns ovanför. Beskärningen styrs av `object-position` under
   `.hero-bild` i `css/style.css`.
 - Loggan finns i vitt och svart: `images/rv-logga-vit-*.webp`,
@@ -190,12 +193,16 @@ Skriptet bygger albumen och bildlistan i `sitemap.xml`. Alla länkar med
 
 ## Design
 
-- Svart och vitt, som loggan, med mörkbruna westernsektioner
-  (`sektion--lader`) som accent: startsidans intro, Festivalen och
-  Festivalpass. Färger och mått ligger som variabler överst i
-  `css/style.css`. Använd dem i stället för att skriva färgkoder.
-- Typsnitt: Oswald (rubriker), Bitter (brödtext) och Rye (små westernaccenter,
-  sparsamt). Självhostade i `fonts/`, SIL Open Font License.
+- Brunt i stället för svart (Hannah, december 2026): mörkbrun botten, vita
+  och gräddvita texter, ljusa sektioner i papper och bruna westernsektioner
+  med plankfogar (`sektion--lader`) som accent. Färger och mått ligger som
+  variabler överst i `css/style.css`. Använd dem i stället för att skriva
+  färgkoder. Variabeln `--kol` heter så sedan den svarta versionen men är brun.
+- Typsnitt: Oswald för både rubriker och brödtext (Hannah ville ha samma
+  typsnitt överallt), Rye för små westernaccenter, sparsamt. Självhostade i
+  `fonts/`, SIL Open Font License.
+- Inga publikantal på sajten (STIM). Skriv "publikrekord" eller "fullt", inte
+  antal besökare.
 - Biljetterna ser ut som rivna biljettstubbar, artisterna står som på en
   spelningsaffisch (varannan fylld, varannan konturerad).
 - Mobilen först: grundreglerna gäller mobil, `@media` lägger på för större
