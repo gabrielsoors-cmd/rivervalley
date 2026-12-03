@@ -193,6 +193,11 @@ Skriptet bygger albumen och bildlistan i `sitemap.xml`. Alla länkar med
 
 ## Design
 
+- Ändrar du `css/style.css`, `css/kwikk.css` eller `js/main.js`: höj `?v=` (datum) i
+  `_build/partials/head.html`, `_build/partials/footer.html` och på
+  `css/kwikk.css` i `biljetter.html`, och kör `python3 _build/sync.py`. Då får
+  besökarna den nya versionen direkt i stället för en gammal sparad.
+
 - Brunt i stället för svart (Hannah, december 2026): mörkbrun botten, vita
   och gräddvita texter, ljusa sektioner i papper och bruna westernsektioner
   med plankfogar (`sektion--lader`) som accent. Färger och mått ligger som
