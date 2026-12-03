@@ -92,15 +92,15 @@
         biljetterUte: { sida: 'biljetter.html', lank: 'Köp nu →',
             lang: 'Biljetterna är ute! Festivalpass och camping till 1–3 juli 2027 på Boggberget.',
             kort: 'Biljetterna är ute!' },
-        draaag: { sida: 'program.html', lank: 'Programmet →',
+        draaag: { sida: 'biljetter.html', lank: 'Biljetter →',
             lang: 'Nu blir det draaaaag! Tre dagar country på Boggberget, 1–3 juli 2027.',
             kort: 'Nu blir det draaaaag!', kortLank: '→' },
         howdy: { sida: 'praktisk-info.html', lank: 'Hitta hit →',
             lang: 'Howdy partner! Sätt på dig hatten, vi ses i Evertsberg.',
             kort: 'Howdy partner!', kortLank: '→' },
         valkommen: { sida: 'festivalen.html', lank: 'Om festivalen →',
-            lang: 'Välkommen till Sveriges härligaste festival!',
-            kort: 'Välkommen till Sveriges härligaste festival!', kortLank: '→' },
+            lang: 'Välkommen till Sveriges härligaste countryfestival!',
+            kort: 'Sveriges härligaste countryfestival!', kortLank: '→' },
         nuKorVi: { sida: 'praktisk-info.html', lank: 'Hitta hit →',
             lang: 'Nu kör vi på Boggberget! Allt om parkering, camping och tider hittar du här.',
             kort: 'Nu kör vi på Boggberget!' },
@@ -194,6 +194,11 @@
         Array.prototype.forEach.call(rot.querySelectorAll('p.heading'), function (p) {
             var kort = p.textContent.replace(/^\s*River Valley \d{4}\s*[–-]\s*/, '');
             if (kort !== p.textContent) p.textContent = kort;
+        });
+        // "1000 kr" → "1 000 kr", som på resten av sidan
+        Array.prototype.forEach.call(rot.querySelectorAll('.price-tag'), function (el) {
+            var snygg = el.textContent.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1\u00a0');
+            if (snygg !== el.textContent) el.textContent = snygg;
         });
     }
 

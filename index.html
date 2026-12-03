@@ -4,18 +4,18 @@
     <!-- RV:GEMENSAM-HEAD START -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111111">
+    <meta name="theme-color" content="#2a1b12">
     <!-- RV-GSC: Google Search Console verifieras med en TXT-post i DNS
          (domänegendomen rivervalley.se), så ingen tagg behövs här. Se README. -->
     <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/bitter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preload" href="fonts/oswald-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css?v=20261203">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <!-- RV:GEMENSAM-HEAD SLUT -->
     <title>River Valley Countryfestival 2027 – 1–3 juli på Boggberget i Älvdalen</title>
-    <meta name="description" content="Countryfestival på Boggbergets festplats i Evertsberg, Älvdalen, 1–3 juli 2027. Livemusik, linedance, rodéo och camping. Biljetter och camping ute nu.">
+    <meta name="description" content="Countryfestival på Boggbergets festplats i Evertsberg, Älvdalen, 1–3 juli 2027. Sveriges härligaste countryfestival: fyra scener, linedance och camping. Biljetter och camping ute nu.">
     <link rel="canonical" href="https://www.rivervalley.se/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="sv_SE">
@@ -26,7 +26,7 @@
     <meta property="og:image" content="https://www.rivervalley.se/images/og-river-valley-2027.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Festivalbesökare på flaket bakom en gammal traktor på Boggberget, med texten River Valley Countryfestival, 1–3 juli 2027, Boggberget, Evertsberg, Älvdalen">
+    <meta property="og:image:alt" content="Fyra glada väninnor i cowboyhattar på Boggberget, med texten River Valley Countryfestival, 1–3 juli 2027, Boggberget, Evertsberg, Älvdalen">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- RV-EVENT-DATA START
@@ -64,7 +64,7 @@
           "@type": "MusicEvent",
           "@id": "https://www.rivervalley.se/#river-valley-2027",
           "name": "River Valley Countryfestival 2027",
-          "description": "Countryfestival på Boggbergets festplats i Evertsberg, Älvdalen. Livemusik på tre scener, linedance, rodéo, tatueringslada, pop up-butiker, mat, barer och camping.",
+          "description": "Countryfestival på Boggbergets festplats i Evertsberg, Älvdalen. Livemusik på fyra scener, linedance, rodéo, tatueringslada, pop up-butiker, mat, barer och camping.",
           "startDate": "2027-07-01",
           "endDate": "2027-07-03",
           "eventStatus": "https://schema.org/EventScheduled",
@@ -73,7 +73,7 @@
           "url": "https://www.rivervalley.se/",
           "image": [
             "https://www.rivervalley.se/images/og-river-valley-2027.jpg",
-            "https://www.rivervalley.se/images/foto/rv-2026-traktorn-med-flaket-1600.webp",
+            "https://www.rivervalley.se/images/foto/rv-2026-fyra-vaninnor-1600.webp",
             "https://www.rivervalley.se/images/foto/rv-2026-solnedgang-over-baren-1600.webp"
           ],
           "location": {
@@ -146,11 +146,12 @@
             <div class="hero-bild">
                 <!-- RV-HERO: hero-bilden. Samma bild används i delningsbilden
                      images/og-river-valley-2027.jpg. Beskärningen styrs av
-                     object-position under .hero-bild i css/style.css. -->
-                <img src="images/foto/rv-2026-traktorn-med-flaket-1600.webp"
-                     srcset="images/foto/rv-2026-traktorn-med-flaket-800.webp 800w, images/foto/rv-2026-traktorn-med-flaket-1600.webp 1600w, images/foto/rv-2026-traktorn-med-flaket-2400.webp 2400w"
+                     object-position under .hero-bild i css/style.css.
+                     Hannah: tjejer i hatt säljer mer än traktorn (3 dec 2026). -->
+                <img src="images/foto/rv-2026-fyra-vaninnor-1600.webp"
+                     srcset="images/foto/rv-2026-fyra-vaninnor-800.webp 800w, images/foto/rv-2026-fyra-vaninnor-1600.webp 1600w, images/foto/rv-2026-fyra-vaninnor-2400.webp 2400w"
                      sizes="100vw" width="1600" height="1066" fetchpriority="high" decoding="async"
-                     alt="Festivalbesökare på flaket bakom en gammal traktor, en av dem höjer glaset">
+                     alt="Fyra glada väninnor i cowboyhattar och vita spetsblusar på Boggberget">
             </div>
             <div class="matt hero-innehall">
                 <h1 class="hero-logga" id="hero-rubrik">
@@ -162,92 +163,11 @@
                     <time datetime="2027-07-01">1</time>–<time datetime="2027-07-03">3 juli 2027</time><span class="hero-plats-streck" aria-hidden="true">|</span>
                     <span class="hero-plats">Evertsberg <span aria-hidden="true">|</span> Älvdalen</span>
                 </p>
-
-
-                <div class="knapprad">
-                    <a class="knapp" href="biljetter.html">Biljetter &amp; camping</a>
-                    <a class="knapp knapp--linje" href="program.html">Se programmet</a>
-                </div>
             </div>
         </section>
 
-        <section class="sektion" aria-labelledby="vantar-rubrik">
-            <div class="matt">
-                <div class="sektion-topp">
-                    <p class="overrubrik">Mer än musik</p>
-                    <h2 id="vantar-rubrik">Det här väntar på berget</h2>
-                    <p class="ingress">Uppträdanden varje timme, massor av gott käk, roliga pop up-butiker och en skön blandning av människor. Tråkigt blir det inte.</p>
-                </div>
-                <div class="bildkort-grid">
-                    <article class="bildkort">
-                        <img src="images/foto/rv-2026-the-swedish-cowboy-800.webp" width="800" height="533" loading="lazy" decoding="async"
-                             alt="The Swedish Cowboy på stora scenen framför den röda ladan, sedd mellan två cowboyhattar">
-                        <h3>Livemusik på tre scener</h3>
-                        <p>Utescenen, Rotundan och Publadan. Från eftermiddag till långt in på natten.</p>
-                    </article>
-                    <article class="bildkort">
-                        <img src="images/foto/rv-2026-rodeo-800.webp" width="800" height="533" loading="lazy" decoding="async"
-                             alt="Cowboy håller sig kvar på den mekaniska tjuren under rodéo-skylten">
-                        <h3>Rodéo</h3>
-                        <p>Vem är festivalens coolaste cowboy? Kanske en cowgirl. Tjuren väntar på dig hela helgen.</p>
-                    </article>
-                    <article class="bildkort">
-                        <img src="images/foto/rv-2024-linedance-under-taket-800.webp" width="800" height="533" loading="lazy" decoding="async"
-                             alt="Linedance under taket, ett tiotal personer i takt">
-                        <h3>Linedance</h3>
-                        <p>Rycker det i bootsen? Lär dig stegen under festivaldagarna. Uppvisning på lördag för dig som hellre tittar.</p>
-                    </article>
-                    <article class="bildkort">
-                        <img src="images/foto/rv-2024-tattooladan-800.webp" width="800" height="533" loading="lazy" decoding="async"
-                             alt="Tattooladan med skylten Tattoo Drop In och texten Welcome stranger">
-                        <h3>Tattoo &amp; spådom</h3>
-                        <p>I tattooladan hittar du tatuerare och en spådam. Missa inte!</p>
-                    </article>
-                    <article class="bildkort">
-                        <img src="images/foto/rv-2026-hattbutiken-800.webp" width="800" height="533" loading="lazy" decoding="async"
-                             alt="Pop up-butik med staplade cowboyhattar och broderade boots">
-                        <h3>Pop up-butiker</h3>
-                        <p>Hattar, boots och allt däremellan längs marknadsgatan. Glömt hatten hemma? Lugnt.</p>
-                    </article>
-                    <article class="bildkort">
-                        <img src="images/foto/rv-2026-kaket-800.webp" width="800" height="533" loading="lazy" decoding="async"
-                             alt="Rivet kött läggs upp i en skål med grilltång">
-                        <h3>Käk, barer &amp; quiz</h3>
-                        <p>Cowboyrestaurang, matförsäljning och två barer. Country-quiz i Saloonen både fredag och lördag.</p>
-                    </article>
-                </div>
-                <p class="mt-3"><a class="pil-lank" href="festivalen.html#aktiviteter">Alla aktiviteter</a></p>
-            </div>
-        </section>
-
-        <section class="sektion sektion--ljus" aria-labelledby="artister-rubrik">
-            <div class="matt">
-                <div class="sektion-topp sektion-topp--mitten">
-                    <p class="overrubrik">Line-up 2027</p>
-                    <h2 id="artister-rubrik">Artisterna släpps snart</h2>
-                    <p class="ingress">Vi spikar årets line-up just nu. Följ oss på <a href="https://www.instagram.com/rivervalley_countryfestival/" rel="noopener">Instagram</a> och <a href="https://www.facebook.com/rivervalleycountryfestival/" rel="noopener">Facebook</a>, så får du veta först.</p>
-                </div>
-                <span class="ar-etikett">Har stått på vår scen</span>
-                <ul class="artistvagg">
-                    <li>Doug Seegers</li>
-                    <li>Maja Francis</li>
-                    <li>The Swedish Cowboy</li>
-                    <li>A.K &amp; The Brotherhood</li>
-                    <li>Caitlin Palm</li>
-                    <li>Honeywood Sisters</li>
-                    <li>Stonefish</li>
-                    <li>Drängarna</li>
-                    <li>Christina Lindberg</li>
-                    <li>Otis Kerp</li>
-                    <li>Emma Svensson</li>
-                    <li>Cotton Eye Joe</li>
-                </ul>
-                <div class="knapprad knapprad--mitten">
-                    <a class="knapp knapp--mork-linje" href="program.html">Programmet 2027</a>
-                </div>
-            </div>
-        </section>
-
+        <!-- Första puffen: biljetterna (Hannah: biljettsläppet först, inga
+             knappar i heron). -->
         <section class="fotoband" aria-labelledby="slapp-rubrik">
             <div class="sidtopp-bild">
                 <img src="images/foto/rv-2026-solnedgang-over-baren-1600.webp"
@@ -265,12 +185,60 @@
             </div>
         </section>
 
+        <!-- RV-STARTTEXT: Hannahs starttext. -->
+        <section class="sektion sektion--lader" aria-labelledby="intro-rubrik">
+            <div class="matt">
+                <div class="tva-kolumner">
+                    <div>
+                        <p class="overrubrik overrubrik--western">Mer än musik</p>
+                        <h2 id="intro-rubrik">Take the country roads to Boggberget</h2>
+                        <p class="ingress">Välkommen till Sveriges härligaste countryfestival. Boggberget i Älvdalen förvandlas till ett mecka för cowboys och cowgirls.</p>
+                        <p>Fyra scener där alla sjunger med, linedance där alla kan dansa och en camping som ingen vill lämna. Tre dagar där vi lever country dygnet runt, nästan.</p>
+                        <div class="knapprad">
+                            <a class="knapp" href="festivalen.html">Mer om festivalen</a>
+                        </div>
+                    </div>
+                    <figure class="uppnalat">
+                        <img src="images/foto/rv-2026-baren-i-solnedgangen-800.webp"
+                             srcset="images/foto/rv-2026-baren-i-solnedgangen-800.webp 800w, images/foto/rv-2026-baren-i-solnedgangen-1600.webp 1600w"
+                             sizes="(min-width: 900px) 34rem, 100vw" width="800" height="533" loading="lazy" decoding="async"
+                             alt="Ljusslingor över uteserveringen och baren i skymningen, besökare i hattar framför">
+                        <figcaption>Uteserveringen i skymningen, 2026.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="sektion sektion--ljus" aria-labelledby="artister-rubrik">
+            <div class="matt">
+                <div class="sektion-topp sektion-topp--mitten">
+                    <p class="overrubrik">Line-up 2027</p>
+                    <h2 id="artister-rubrik">Artister</h2>
+                    <p class="ingress">På våra scener spelar Sveriges coolaste countryartister. Snart släpper vi 2027 års akter.</p>
+                </div>
+                <span class="ar-etikett">Har stått på vår scen</span>
+                <ul class="artistvagg">
+                    <li>Doug Seegers</li>
+                    <li>Maja Francis</li>
+                    <li>The Swedish Cowboy</li>
+                    <li>A.K &amp; The Brotherhood</li>
+                    <li>Caitlin Palm</li>
+                    <li>Honeywood Sisters</li>
+                    <li>Stonefish</li>
+                    <li>Drängarna</li>
+                    <li>Christina Lindberg</li>
+                    <li>Otis Kerp</li>
+                    <li>Emma Svensson</li>
+                    <li>Cotton Eye Joe</li>
+                </ul>
+            </div>
+        </section>
+
         <section class="sektion" aria-labelledby="bilder-rubrik">
             <div class="matt">
                 <div class="sektion-topp">
                     <p class="overrubrik">Galleri</p>
-                    <h2 id="bilder-rubrik">Så såg det ut 2026</h2>
-                    <p class="ingress">Klicka på en bild för att förstora den.</p>
+                    <h2 id="bilder-rubrik">Det här var 2026</h2>
                 </div>
                 <div class="bildrutor" data-album>
                     <a href="images/foto/rv-2026-mingel-i-solnedgangen-1600.webp" data-forstora>
@@ -281,9 +249,9 @@
                         <img src="images/foto/rv-2026-caitlin-palm-sjunger-800.webp" width="800" height="533" loading="lazy" decoding="async"
                              alt="Caitlin Palm sjunger och sträcker ut armen mot publiken">
                     </a>
-                    <a href="images/foto/rv-2026-fyra-vaninnor-1600.webp" data-forstora>
-                        <img src="images/foto/rv-2026-fyra-vaninnor-800.webp" width="800" height="533" loading="lazy" decoding="async"
-                             alt="Fyra väninnor i vita spetsblusar och hattar med bergen bakom sig">
+                    <a href="images/foto/rv-2026-stjarnhatten-1600.webp" data-forstora>
+                        <img src="images/foto/rv-2026-stjarnhatten-800.webp" width="800" height="533" loading="lazy" decoding="async"
+                             alt="Två leende vänner i cowboyhattar, den ena med stjärnor på hattbandet">
                     </a>
                     <a href="images/foto/rv-2026-stonefish-stralkastare-1600.webp" data-forstora>
                         <img src="images/foto/rv-2026-stonefish-stralkastare-800.webp" srcset="images/foto/rv-2026-stonefish-stralkastare-800.webp 800w, images/foto/rv-2026-stonefish-stralkastare-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 50vw" width="800" height="533" loading="lazy" decoding="async"
@@ -302,6 +270,31 @@
             </div>
         </section>
 
+        <section class="sektion" aria-labelledby="boende-biljetter-rubrik">
+            <div class="matt">
+                <div class="sektion-topp">
+                    <p class="overrubrik">Planera helgen</p>
+                    <h2 id="boende-biljetter-rubrik">Boende &amp; biljetter</h2>
+                </div>
+                <div class="bildkort-grid bildkort-grid--tva">
+                    <a class="bildkort bildkort--lank" href="biljetter.html">
+                        <img src="images/foto/rv-2026-armarna-ut-800.webp" width="800" height="533" loading="lazy" decoding="async"
+                             alt="Glad festivalbesökare i cowboyhatt sträcker ut armarna">
+                        <h3>Biljetter &amp; camping</h3>
+                        <p>3-dagarspass, dagbiljetter och ställplatser med eller utan el på festivalcampen.</p>
+                        <span class="pil-lank">Till biljetterna</span>
+                    </a>
+                    <a class="bildkort bildkort--lank" href="boende.html">
+                        <img src="images/foto/rv-2026-rocktecken-pa-campingen-800.webp" width="800" height="533" loading="lazy" decoding="async"
+                             alt="Festivalbesökare i hatt gör rocktecken mellan husbilarna på campingen">
+                        <h3>Boende</h3>
+                        <p>Campa mitt i festen på Boggberget, eller bo i Evertsberg eller Älvdalen, tolv kilometer bort.</p>
+                        <span class="pil-lank">Hitta boende</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <section class="sektion sektion--kol2" aria-labelledby="media-rubrik">
             <div class="matt">
                 <div class="sektion-topp">
@@ -310,8 +303,8 @@
                 </div>
                 <div class="meriter">
                     <div>
-                        <strong>Drygt 2 600 besökare</strong>
-                        <span>Nytt publikrekord 2026, enligt <a href="https://www.siljannews.se/alvdalen/publiksucce-for-river-valley-country-festival/" rel="noopener">Siljan News</a>.</span>
+                        <strong>Publiksuccé 2026</strong>
+                        <span>Femte året på Boggberget, enligt <a href="https://www.siljannews.se/alvdalen/publiksucce-for-river-valley-country-festival/" rel="noopener">Siljan News</a>.</span>
                     </div>
                     <div>
                         <strong>Nominerad 2023</strong>
@@ -320,8 +313,8 @@
                 </div>
                 <ul class="pressrader">
                     <li><a href="https://www.siljannews.se/alvdalen/publiksucce-for-river-valley-country-festival/" rel="noopener"><span>Siljan News · 2026</span><strong>Publiksuccé för River Valley Country Festival</strong></a></li>
-                    <li><a href="https://www.siljannews.se/alvdalen/2000-besokare-hannahs-countrygala-fortsatter-att-vaxa/" rel="noopener"><span>Siljan News · 2025</span><strong>2000 besökare – Hannahs countryfestival fortsätter att växa</strong></a></li>
                     <li><a href="https://www.moratidning.se/alvdalen/publikrekord-pa-festivalen-det-ar-klockrent/" rel="noopener"><span>Mora Tidning · 2026</span><strong>Publikrekord på festivalen: ”Det är klockrent”</strong></a></li>
+                    <li><a href="https://www.siljannews.se/alvdalen/succe-for-den-vaxande-musikfestivalen/" rel="noopener"><span>Siljan News · 2024</span><strong>Succé för den växande musikfestivalen</strong></a></li>
                 </ul>
                 <p class="mt-2"><a class="pil-lank" href="festivalen.html#press">Alla artiklar</a></p>
             </div>
@@ -427,7 +420,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js?v=20261203b" defer></script>
     <!-- RV:SIDFOT SLUT -->
 </body>
 </html>
