@@ -14,7 +14,7 @@ Den gamla Wix-sajten ligger kvar på www.rivervalley.se tills ni byter.
 
 | Fil | Sida |
 | --- | --- |
-| `index.html` | Hem. Heron är exakt en skärmhöjd, så knapparna syns utan skroll |
+| `index.html` | Hem. Heron är en skärmhöjd på dator; i stående mobil visas hela bilden med loggan under |
 | `biljetter.html` | Biljetter & camping (Kwikk-butikerna) |
 | `program.html` | Program 2027, scener, tidigare artister, Open Stage |
 | `festivalen.html` | Om festivalen, aktiviteter, var med, press |
@@ -22,6 +22,9 @@ Den gamla Wix-sajten ligger kvar på www.rivervalley.se tills ni byter.
 | `praktisk-info.html` | Hitta hit, regler, ålder, vanliga frågor |
 | `galleri.html` | Album från 2026 och 2024 (byggs från `_build/galleri.json`) |
 | `kontakt.html` | Kontakt |
+| `kopvillkor.html` | Köpvillkor för biljetter och camping (RV-VILLKOR) |
+| `integritetspolicy.html` | Integritetspolicy (RV-INTEGRITET) |
+| `cookies.html` | Vilka cookies som används (RV-COOKIES) |
 | `404.html` | Visas när en sida saknas (absoluta sökvägar, se RV-ADRESS) |
 | `festivalpass.html`, `aktiviteter.html`, `kontakta-oss.html`, `artister.html`, `boka-boende.html` | Gamla Wix-adresser som skickar vidare till nya sidor |
 
@@ -36,12 +39,15 @@ Sök efter dessa för att hitta rätt ställe direkt:
 | `RV-BILJETTER` | `biljetter.html` | Biljettbutiken (Kwikk), se Biljetterna nedan |
 | `RV-CAMPING` | `biljetter.html` | Campingbutiken (Kwikk) |
 | `RV-BUTIK` | `js/main.js` | Laddar Kwikk-butikerna vid biljettsläppet |
+| `RV-STUBBAR` | `biljetter.html` | Biljettstubbarna. `data-kop` = artikelnumret i Kwikk |
+| `RV-KOP` | `js/main.js` | Klick på en stubbe lägger biljetten i varukorgen och öppnar kassan |
+| `RV-POLICY` | `_build/partials/footer.html` | Länkarna till köpvillkor, integritetspolicy och cookies |
 | `RV-PROGRAM` | `program.html` | Dagarna, artisterna och öppettiderna |
 | `RV-EVENT-DATA` | `index.html`, `program.html` | Strukturerad data för Google och AI-sök (datum, plats, koordinater) |
 | `RV-PRESS` | `festivalen.html` | Pressarkivet, en lista per år |
 | `RV-KARTA` | `praktisk-info.html` | Kartan och koordinaterna till Boggberget |
 | `RV-GSC` | `_build/partials/head.html` | Plats för Google Search Consoles verifieringstagg |
-| `RV-HERO` | `index.html` | Hero-bilden (traktorn med flaket, 2026). Samma bild ligger i delningsbilden |
+| `RV-HERO` | `index.html` | Hero-bilden (fyra väninnor i hatt, 2026). Samma bild ligger i delningsbilden |
 | `RV-FAQ-DATA` | `praktisk-info.html` | Vanliga frågor för Google |
 | `RV-UTKAST` | `_build/partials/head.html` | `noindex`, som döljer sajten för Google. Tas bort vid lansering |
 | `RV-NYHET` | `js/main.js`, `_build/partials/header.html` | Nyhetsbandet högst upp. Snurrar mellan flera budskap var femte sekund och pausar vid hover. Texterna och vilka som visas före släppet, efter släppet, under festivalen och efteråt står i `js/main.js` |
@@ -111,9 +117,16 @@ platshållare (`class="butik-vantar"`) i butikerna och sätt "Visas från" på
 knapparna i Kwikk. Då öppnar butiken av sig själv när klockan slår, och texter
 med `data-efter-slapp` byts samtidigt.
 
+**Stubbarna är köpknappar** (`RV-STUBBAR`, `RV-KOP`): varje biljettstubbe och
+65+-länkarna har `data-kop` med artikelnumret. Klick lägger biljetten i Kwikks
+varukorg och öppnar kassan direkt. Har butiken inte laddats hoppar länken ner
+till `#biljettbutik` / `#campingbutik`. Kassan och varukorgsknappen är klädda i
+sajtens brun i slutet av `css/kwikk.css` (kortfältet i steg 3 kommer från
+Stripe och går inte att ändra).
+
 **Nästa år:** skapa nya mini-webbshoppar och knappar i Kwikk (kopiera med
 "Duplicera"), byt namnen i `data-butik` och `<noscript>` i `biljetter.html`,
-och ändra `RV-SLAPP`.
+byt artikelnumren i `data-kop` (rv28-…) och ändra `RV-SLAPP`.
 
 ## Öppettider och åldersgräns
 
@@ -215,20 +228,28 @@ Skriptet bygger albumen och bildlistan i `sitemap.xml`. Alla länkar med
 
 ## SEO
 
-- Titlar: `Sidnamn | River Valley Countryfestival 2027, Älvdalen`.
+- Titlar: `Sidnamn | River Valley Countryfestival`, högst cirka 60 tecken.
+  Beskrivningar högst cirka 155 tecken. Inga besökarsiffror (STIM).
 - Varje sida har egen `description`, `canonical` (mot www.rivervalley.se) och
-  Open Graph-taggar.
+  Open Graph-taggar, med samma delningsbild och `og:image:alt` överallt.
 - `sitemap.xml`, `robots.txt` och `llms.txt` ligger i roten.
 - Filnamnen `boende`, `festivalen` och `praktisk-info` är samma som på
   Wix-sajten, så gamla länkar fortsätter att fungera.
 - Pressarkivet på `festivalen.html#press` länkar till artiklar om festivalen.
-  Lägg till nya under `RV-PRESS`. De bästa siffrorna och nomineringen står
-  även på startsidan.
+  Lägg till nya under `RV-PRESS`. Nomineringen och publikrekorden (utan
+  siffror) står även på startsidan.
 - Instagram och Facebook länkas i sidfoten, i mobilmenyn, på kontaktsidan och
   i den strukturerade datan (`sameAs`).
 
 ## Cookies
 
-Sajten sätter inga egna cookies och har ingen spårning. Biljettbutiken
-(Kwikk, och Stripe för kortbetalning) sätter de cookies som behövs för köpet,
-bara på `biljetter.html` efter biljettsläppet. Det står i sidfoten.
+Sajten sätter inga egna cookies och har ingen statistik eller spårning.
+Biljettbutiken (Kwikk, och Stripe för kortbetalning) sparar det som behövs för
+köpet, bara på `biljetter.html`, och Google sätter cookies om besökaren klickar
+fram kartan på `praktisk-info.html`. Allt står på `cookies.html`, och
+sidfoten länkar till köpvillkor, integritetspolicy och cookies (`RV-POLICY`).
+
+Search Console sätter inga cookies (verifieras med DNS och laddar inget på
+sajten). **Lägger ni till statistik (t.ex. Google Analytics), en Facebook-pixel
+eller inbäddade videor** krävs en samtyckesruta innan de laddas, och
+`cookies.html` och `integritetspolicy.html` måste uppdateras.
