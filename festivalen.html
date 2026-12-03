@@ -13,9 +13,14 @@
          python3 _build/sync.py.
     <meta name="google-site-verification" content="KOD-FRAN-SEARCH-CONSOLE">
     -->
+    <!-- RV-SLAPP: när biljetterna släpps. Före den tiden får <html> klassen
+         fore-slapp: nedräkningen och "Släpps kl. 12.00" syns, köpknapparna och
+         Kwikk-butiken väntar (se js/main.js). Svensk tid: +01:00 på vintern,
+         +02:00 på sommaren. Ändra här och kör python3 _build/sync.py. -->
+    <script>window.RV_SLAPP = '2026-12-04T12:00:00+01:00'; if (Date.now() < Date.parse(window.RV_SLAPP)) document.documentElement.className += ' fore-slapp';</script>
     <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/oswald-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=20261203c">
+    <link rel="stylesheet" href="css/style.css?v=20261203d">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -392,7 +397,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261203c" defer></script>
+    <script src="js/main.js?v=20261203d" defer></script>
     <!-- RV:SIDFOT SLUT -->
 </body>
 </html>
