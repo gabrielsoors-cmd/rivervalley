@@ -355,9 +355,38 @@
             }
         }, 100);
     }
+    /* Slutsålt: när Kwikk visar en knapp som slutsåld (comet__btn--outofstock)
+       blir motsvarande stubbknapp på sajten också "Slutsåld!" och går inte
+       att klicka. Kollas varje gång Kwikk-butikerna ändras, så det stämmer
+       även om något tar slut medan sidan är öppen. Styrs helt från Kwikk. */
+    function markeraSlutsalda() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-kop]'), function (lank) {
+            var k = document.querySelector('kwikk[data-artnr="' + lank.getAttribute('data-kop') + '"] .comet__btn');
+            var slut = !!(k && k.classList.contains('comet__btn--outofstock'));
+            if (slut === lank.classList.contains('slutsald')) return;
+            lank.classList.toggle('slutsald', slut);
+            if (slut) {
+                lank.setAttribute('aria-disabled', 'true');
+                if (!lank.hasAttribute('data-text')) lank.setAttribute('data-text', lank.innerHTML);
+                lank.innerHTML = lank.classList.contains('stubb-knapp') ? 'Slutsåld!' : lank.textContent + ' (slutsåld)';
+            } else {
+                lank.removeAttribute('aria-disabled');
+                if (lank.hasAttribute('data-text')) lank.innerHTML = lank.getAttribute('data-text');
+            }
+            var stubb = lank.closest('.stubb');
+            if (stubb) stubb.classList.toggle('stubb--slutsald', !stubb.querySelector('[data-kop]:not(.slutsald)'));
+        });
+    }
+    if (window.MutationObserver) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-butik]'), function (b) {
+            new MutationObserver(markeraSlutsalda).observe(b, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+        });
+    }
+
     document.addEventListener('click', function (e) {
         var lank = e.target && e.target.closest ? e.target.closest('[data-kop]') : null;
         if (!lank) return;
+        if (lank.classList.contains('slutsald')) { e.preventDefault(); return; }
         var artnr = lank.getAttribute('data-kop');
         var knapp = kwikkKnapp(artnr);
         if (!knapp) {

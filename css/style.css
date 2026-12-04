@@ -1753,3 +1753,15 @@ html.ljuslada-oppen { overflow: hidden; }
 
 .karta-not { margin: 0.5rem 0 0; font-size: 0.85rem; }
 .karta-not a { color: var(--rok); }
+
+/* Slutsålda stubbknappar (följer Kwikk, se RV-KOP i js/main.js) */
+.stubb-knapp.slutsald,
+.stubb-knapp.slutsald:hover {
+    background: var(--papper-2);
+    border-color: var(--papper-2);
+    color: var(--black);
+    cursor: not-allowed;
+}
+.stubb--slutsald:hover { transform: none; }
+.stubb--slutsald .stubb-knapp::after { cursor: not-allowed; }
+.stubb-rabatt a.slutsald { text-decoration: line-through; cursor: not-allowed; }
