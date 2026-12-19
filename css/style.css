@@ -1765,3 +1765,14 @@ html.ljuslada-oppen { overflow: hidden; }
 .stubb--slutsald:hover { transform: none; }
 .stubb--slutsald .stubb-knapp::after { cursor: not-allowed; }
 .stubb-rabatt a.slutsald { text-decoration: line-through; cursor: not-allowed; }
+
+/* Klara artister 2027 (RV-ARTISTER-2027) */
+.artistkort-lista { display: grid; gap: 3rem; margin: 2rem 0 3rem; }
+.artistkort { display: grid; gap: 1.75rem; align-items: center; }
+@media (min-width: 800px) {
+    .artistkort { grid-template-columns: minmax(16rem, 24rem) 1fr; gap: 3.5rem; max-width: 60rem; margin: 0 auto; }
+}
+.artistkort h3 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0.2rem 0 0.8rem; }
+.uppnalat--portratt { max-width: 24rem; }
+.uppnalat--portratt img { aspect-ratio: 4 / 5; }
+.artistkort-lista + .knapprad { margin-bottom: 2.5rem; }

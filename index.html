@@ -14,7 +14,7 @@
     <script>window.RV_SLAPP = '2026-12-04T12:00:00+01:00'; if (Date.now() < Date.parse(window.RV_SLAPP)) document.documentElement.className += ' fore-slapp';</script>
     <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/oswald-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=20261204a">
+    <link rel="stylesheet" href="css/style.css?v=20261219a">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -38,7 +38,7 @@
          Strukturerad data för Google och AI-sök. Håll datum, plats och
          beskrivning i synk med program.html, som har samma block.
          "offers" = festivalpassen i Kwikk (priser och släpptid, se README).
-         När artisterna är klara: lägg till "performer". -->
+         "performer" = artisterna som är klara (lägg till fler i listan). -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -73,6 +73,9 @@
           "startDate": "2027-07-01",
           "endDate": "2027-07-03",
           "eventStatus": "https://schema.org/EventScheduled",
+          "performer": [
+            { "@type": "Person", "name": "Erika Jonsson", "description": "Svensk countryartist från Värmland" }
+          ],
           "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
           "inLanguage": "sv",
           "url": "https://www.rivervalley.se/",
@@ -231,8 +234,27 @@
                 <div class="sektion-topp sektion-topp--mitten">
                     <p class="overrubrik">Line-up 2027</p>
                     <h2 id="artister-rubrik">Artister</h2>
-                    <p class="ingress">På våra scener spelar Sveriges coolaste countryartister. Snart släpper vi 2027 års akter.</p>
+                    <p class="ingress">På våra scener spelar Sveriges coolaste countryartister. Nu släpper vi 2027 års akter, en i taget.</p>
                 </div>
+                <!-- RV-ARTISTER-2027: klara artister. Ett <article class="artistkort"> per
+                     artist. Bild: images/foto/rv-2027-<namn>-600/1200.webp (4:5). -->
+                <div class="artistkort-lista">
+                    <article class="artistkort">
+                        <figure class="uppnalat uppnalat--portratt">
+                            <img src="images/foto/rv-2027-erika-jonsson-600.webp"
+                                 srcset="images/foto/rv-2027-erika-jonsson-600.webp 600w, images/foto/rv-2027-erika-jonsson-1200.webp 1200w"
+                                 sizes="(min-width: 900px) 24rem, 80vw" width="600" height="750" loading="lazy" decoding="async"
+                                 alt="Erika Jonsson i ljus cowboyhatt och bruna hängselbyxor, med händerna i sidan">
+                            <figcaption>Foto: Axel Ahlgren</figcaption>
+                        </figure>
+                        <div>
+                            <p class="overrubrik">Klar för 2027</p>
+                            <h3>Erika Jonsson</h3>
+                            <p>Erika Jonsson är en svensk countryartist från Värmland, känd för sin genuina, varma och jordnära stil. Hon har på ett naturligt sätt förenat klassisk amerikansk country med svenska texter och en tydlig värmländsk själ, vilket har gett henne en alldeles egen plats på den svenska countryscenen.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="knapprad knapprad--mitten"><a class="knapp knapp--mork-linje" href="program.html#artister-2027">Till programmet</a></div>
                 <span class="ar-etikett">Har stått på vår scen</span>
                 <ul class="artistvagg">
                     <li>Doug Seegers</li>
@@ -445,7 +467,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261204a" defer></script>
+    <script src="js/main.js?v=20261219a" defer></script>
     <!-- RV:SIDFOT SLUT -->
 </body>
 </html>
