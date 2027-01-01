@@ -138,9 +138,9 @@
         biljetterUte: { sida: 'biljetter.html', lank: 'Köp nu →',
             lang: 'Biljetterna är ute! Festivalpass och camping till 1–3 juli 2027 på Boggberget.',
             kort: 'Biljetterna är ute!' },
-        forstaArtist: { sida: 'program.html#artister-2027', lank: 'Läs mer →',
-            lang: 'Första artisten är klar! Erika Jonsson kommer till Boggberget 2027.',
-            kort: 'Erika Jonsson klar för 2027!', kortLank: '→' },
+        nyArtist: { sida: 'program.html#artister-2027', lank: 'Läs mer →',
+            lang: 'Ny artist klar! Laban Berglin från Idol kommer till Boggberget 2027.',
+            kort: 'Laban Berglin klar för 2027!', kortLank: '→' },
         draaag: { sida: 'biljetter.html', lank: 'Biljetter →',
             lang: 'Nu blir det draaaaag! Tre dagar country på Boggberget, 1–3 juli 2027.',
             kort: 'Nu blir det draaaaag!', kortLank: '→' },
@@ -159,7 +159,7 @@
     };
     var NYHETER = {
         fore:     ['biljettslapp', 'draaag', 'howdy', 'valkommen'],
-        ute:      ['forstaArtist', 'biljetterUte', 'draaag', 'howdy', 'valkommen'],
+        ute:      ['nyArtist', 'biljetterUte', 'draaag', 'howdy', 'valkommen'],
         festival: ['nuKorVi', 'valkommen', 'draaag'],
         efter:    ['tack', 'howdy']
     };
